@@ -114,9 +114,37 @@ class Conferir(unittest.TestCase):
     def test_pasta_conta_as_paginas_e_esconde_o_id(self):
         c, s = roda("conferir", RAIZ / "exemplo/site")
         self.assertEqual(c, 1)
-        self.assertIn("3 de 4 páginas têm o pixel.", s)
+        self.assertIn("4 de 5 páginas têm o pixel.", s)
         self.assertIn("contato.html", s)
         self.assertNotIn(ID, s)
+
+    def test_arquivo_js_chamado_por_dentro_do_programa(self):
+        # Next.js: sem <script src>, só o nome do arquivo na página
+        pag = '<link rel="preload" href="/pixel-meta.js" as="script"/><script>x.push("{\\"src\\":\\"/pixel-meta.js\\"}")</script>'
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "b").mkdir()
+            for n in ("index.html", "b/index.html"):
+                (Path(d) / n).write_text(pag)
+            c, s = roda("conferir", d)
+            self.assertEqual(c, 0)
+            self.assertIn("2 de 2 páginas", s)
+            self.assertIn("Não consegui abrir esse arquivo", s)
+            roda("gerar", "--id", ID, "--formato", "js", "--saida", d)
+            c, s = roda("conferir", d)
+            self.assertIn("Nenhum problema", s)
+            (Path(d) / "index.html").write_text(pag + CERTO)
+            self.assertIn("há outro pixel escrito", roda("conferir", d)[1])
+
+    def test_arquivo_js_nao_le_fora_da_pasta(self):
+        with tempfile.TemporaryDirectory() as d:
+            site = Path(d) / "site"
+            site.mkdir()
+            (Path(d) / "pixel-meta.js").write_text(pixel.MARCA)
+            (site / "i.html").write_text('<script src="../pixel-meta.js"></script>')
+            self.assertIn("Não consegui abrir", roda("conferir", site)[1])
+
+    def test_sem_pixel_manda_olhar_antes_de_colar(self):
+        self.assertIn("Antes de colar", roda("conferir", RAIZ / "exemplo/site")[1])
 
     def test_pasta_vazia_ou_inexistente(self):
         with tempfile.TemporaryDirectory() as d:

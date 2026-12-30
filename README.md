@@ -49,7 +49,7 @@ Este kit serve para você pôr o pixel da Meta no site do jeito certo e saber qu
 - **[Ficha de conferência](FICHA.md)**: o que marcar, da criação ao teste.
 - **[Site de treino](exemplo/site/)**: uma padaria de mentira com três erros de propósito.
 - **[Playbook](PLAYBOOK.md)**: como construir o kit desde a pasta vazia.
-- **[19 testes](testes/)**: conferem se o programa funciona no seu computador.
+- **[22 testes](testes/)**: conferem se o programa funciona no seu computador.
 
 ---
 
@@ -64,7 +64,7 @@ python3 -m unittest discover -s testes -p 'teste_*.py'
 python3 pixel.py conferir exemplo/site
 ```
 
-O último comando mostra `3 de 4 páginas têm o pixel.` e os erros plantados no site de treino.
+O último comando mostra `4 de 5 páginas têm o pixel.` e os erros plantados no site de treino. Ele sai com código 1 de propósito, porque achou problema.
 
 ### Gerar o código
 
@@ -87,6 +87,13 @@ No rodapé do site, ponha um botão para a pessoa mudar de ideia:
 <button type="button" onclick="pixelMeta.abrir()">Preferências de cookies</button>
 ```
 
+### Next.js
+
+1. `python3 pixel.py gerar --id SEU_ID --formato js` e copie só o `pixel-meta.js` para a pasta `public/`.
+2. Copie `modelos/PixelMeta.tsx` para `components/` e ponha `<PixelMeta />` no layout principal, dentro do `<body>`.
+
+Conferido num site Next.js exportado, em 30/12/2026: aviso na primeira visita, nada pedido à Meta antes do sim e 5 de 5 páginas reconhecidas.
+
 ### Avisar uma ação
 
 `pixelMeta.evento` só envia se a pessoa aceitou os cookies. Os nomes estão na [lista oficial da Meta](https://developers.facebook.com/documentation/meta-pixel/reference).
@@ -103,7 +110,7 @@ python3 pixel.py conferir https://seusite.com
 python3 pixel.py conferir pasta-do-site
 ```
 
-Sai com `0` se não falta nada, `1` se falta algo e `2` se não conseguiu olhar. O ID aparece só com os 4 últimos números. O conferente lê o que está escrito no HTML: não executa a página, não vê o que está dentro do Gerenciador de Tags do Google e não sabe se a Meta recebeu.
+Sai com `0` se não falta nada, `1` se falta algo e `2` se não conseguiu olhar. O ID aparece só com os 4 últimos números. O conferente lê o que está escrito no HTML e no `pixel-meta.js` do kit: não executa a página, não vê o que está dentro do Gerenciador de Tags do Google e não sabe se a Meta recebeu.
 
 ## Como funciona por dentro
 
@@ -138,7 +145,7 @@ fbq('track', 'PageView');
 | # | Passo | Comando ou lugar | Quem |
 |---|---|---|---|
 | 1 | Criar o conjunto de dados do tipo Web e copiar o ID | Gerenciador de Eventos da Meta | 🧠 você |
-| 2 | Ligar o conjunto de dados à conta de anúncios | Configurações do negócio | 🧠 você |
+| 2 | Ligar o conjunto de dados à conta de anúncios, que precisa estar no portfólio | Configurações do negócio → Contas → Contas de anúncios | 🧠 você |
 | 3 | Ver se o site já tem pixel | `python3 pixel.py conferir https://seusite.com` | ⚙️ programa |
 | 4 | Gerar o código e o texto de privacidade | `python3 pixel.py gerar --id SEU_ID` | ⚙️ programa |
 | 5 | Pôr no site, com o link no rodapé | Claude Code ou Codex, com o seu sim | 🧠 você + IA |
@@ -150,7 +157,7 @@ fbq('track', 'PageView');
 
 - O efeito da linha `autoConfig` com um pixel real. Ela está na [documentação da Meta](https://developers.facebook.com/documentation/meta-pixel/advanced); nós conferimos só que o código a envia antes de ligar o ID.
 - O aviso de página em site que troca de tela sem recarregar.
-- A peça de Next.js dentro de um projeto publicado.
+- Trazer uma conta de anúncios para o portfólio, passo que parou a nossa instalação.
 - Windows e macOS.
 
 ## Fontes

@@ -14,6 +14,7 @@ import json
 import re
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -22,6 +23,8 @@ AQUI = Path(__file__).resolve().parent
 VAGO = "FB_PIXEL_ID"
 MARCA = 'id="pixel-meta-no-ar"'
 MAX_BYTES = 5_000_000
+AVISO_FALTA = ("  Antes de colar o código, abra Testar eventos: o pixel pode ser carregado por outro arquivo ou pela plataforma, "
+               "e colar de novo contaria a visita em dobro.")
 
 TEXTOS = {
     "pt": {"titulo": "Cookies de publicidade", "texto": "Com o seu sim, o pixel da Meta (Facebook e Instagram) registra "
@@ -92,8 +95,15 @@ def tira_comentario(t):
     return re.sub(r"<!--.*?-->", "", t, flags=re.S)
 
 
-def analisa(pagina):
-    """Lista de (nível, frase) sobre UMA página, e se ela tem o pixel. Lê o texto da página; não executa nada."""
+def sem_arquivo(t):
+    return t.replace("pixel-meta.js", "")
+
+
+def analisa(pagina, abre=None):
+    """Lista de (nível, frase) sobre UMA página, e se ela tem o pixel. Lê o texto da página; não executa nada.
+
+    abre(caminho) devolve o texto do pixel-meta.js do kit, ou None. Next.js e parecidos chamam o arquivo por dentro
+    do programa, sem <script src> visível, então basta o nome dele aparecer na página."""
     kit = MARCA in pagina
     t = tira_comentario(pagina)
     sem_nos = re.sub(r"<noscript.*?</noscript>", "", t, flags=re.S | re.I)
@@ -104,15 +114,24 @@ def analisa(pagina):
     if kit:
         ids += re.findall(r"var ID = '([^']*)'", sem_nos)
     nos = re.findall(r"facebook\.com/tr/?\?(?:[^\"'>]*?(?:&amp;|&))?id=([^&\"'>\s]*)", t)
+    arq = re.search(r"[\w./:-]*pixel-meta\.js", tira_comentario(pagina))
+    if arq and not kit:
+        codigo = abre(arq.group(0)) if abre else None
+        if codigo and MARCA in codigo:
+            outros, tem = analisa(sem_arquivo(pagina)) if (base or ids) else ([], False)
+            itens = [("OK", "A página chama o arquivo pixel-meta.js do kit.")] + analisa(codigo)[0]
+            if tem:
+                itens.append(("Atenção", "Além do arquivo do kit, há outro pixel escrito na página: a visita pode contar em dobro."))
+            return itens, True
+        if not base and not ids:
+            return [("OK", "A página chama o arquivo pixel-meta.js do kit."),
+                    ("Atenção", "Não consegui abrir esse arquivo. Confira o ID e o aviso em Testar eventos.")], True
     if not base and not ids:
         if nos:
             return [("Atenção", "Só a imagem de reserva do pixel está na página; falta o código principal.")], True
         if re.search(r"googletagmanager\.com/(gtm|ns)", t):
             return [("Atenção", "Não achei o pixel, mas a página usa o Gerenciador de Tags do Google. Ele pode estar lá dentro: "
                                 "confira em Testar eventos.")], False
-        if re.search(r"<script[^>]+src=[\"'][^\"']*pixel-meta\.js", t):
-            return [("OK", "A página chama o arquivo pixel-meta.js do kit."),
-                    ("Atenção", "Não abri esse arquivo. Confira o ID e o aviso em Testar eventos.")], True
         return [("Falta", "Não achei o pixel nesta página.")], False
 
     r.append(("OK", "O código principal do pixel está na página.") if base else
@@ -169,6 +188,17 @@ def baixa(url):
         return s.read(MAX_BYTES).decode(cs, "replace")
 
 
+def do_disco(raiz, pagina, caminho):
+    base = raiz if raiz.is_dir() else raiz.parent
+    alvo = (base / caminho.lstrip("/")) if caminho.startswith("/") else (pagina.parent / caminho)
+    try:
+        alvo = alvo.resolve()
+        alvo.relative_to(base.resolve())        # nunca lê fora da pasta do site
+        return alvo.read_text(encoding="utf-8", errors="replace")
+    except (OSError, ValueError):
+        return None
+
+
 def mostra(itens):
     for nivel, frase in itens:
         print(f"  [{nivel}] {frase}")
@@ -186,9 +216,16 @@ def conferir(a):
         except (urllib.error.URLError, OSError, ValueError, LookupError) as e:
             print(f"Não consegui abrir a página: {e}. Confira o endereço e a internet.")
             return 2
-        itens, _ = analisa(pagina)
+        def abre(caminho):
+            try:
+                return baixa(urllib.parse.urljoin(alvo, caminho))
+            except (urllib.error.URLError, OSError, ValueError, LookupError):
+                return None
+        itens, tem = analisa(pagina, abre)
         print("Página conferida:")
         mostra(itens)
+        if not tem:
+            print(AVISO_FALTA)
         print("\nIsto é o que está escrito na página. Para ver se a Meta recebeu, use Testar eventos.")
         return saida_de(itens)
     p = Path(alvo)
@@ -202,7 +239,7 @@ def conferir(a):
         return 2
     com, sem, grupos, pior = 0, [], {}, 0
     for f in arqs:
-        itens, tem = analisa(f.read_text(encoding="utf-8", errors="replace"))
+        itens, tem = analisa(f.read_text(encoding="utf-8", errors="replace"), lambda c, f=f: do_disco(p, f, c))
         nome = str(f.relative_to(p)) if p.is_dir() else f.name
         com += tem
         if not tem:
@@ -217,6 +254,7 @@ def conferir(a):
         return ", ".join(n[:5]) + (f" e mais {len(n) - 5}" if len(n) > 5 else "")
     if sem:
         print(f"  [Falta] Sem o pixel: {lista(sem)}")
+        print(AVISO_FALTA)
     for (nivel, frase), n in sorted(grupos.items(), key=lambda x: x[0][0] != "Falta"):
         print(f"  [{nivel}] {frase} ({lista(n)})")
     if not sem and not grupos:

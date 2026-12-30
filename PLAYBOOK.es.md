@@ -1,4 +1,4 @@
-# Playbook: de la carpeta vacía al píxel en funcionamiento
+# Playbook: de la carpeta vacía al píxel en línea
 
 Cómo construir este kit desde cero, con Claude Code o Codex. Si solo quiere usarlo, siga el [README](README.es.md).
 
@@ -11,13 +11,13 @@ pixel-meta-no-ar/
 │   ├── pixel-com-aviso.html      el código con aviso de cookies
 │   ├── privacidade.md            el texto para la página de privacidad
 │   └── PixelMeta.tsx             la llamada para Next.js
-├── exemplo/site/                 cuatro páginas de práctica, tres con errores
-├── testes/teste_pixel.py         19 pruebas
+├── exemplo/site/                 cinco páginas de práctica, tres con errores
+├── testes/teste_pixel.py         22 pruebas
 └── FICHA.md                      la revisión hecha por usted
 ```
 
 ```
-visita → ¿hay una elección guardada?
+visita → ¿tiene una elección guardada?
             ├─ no       → muestra el aviso, no se envía nada a Meta
             ├─ rechazó  → no se carga nada
             └─ aceptó   → descarga fbevents.js → autoConfig → init → PageView
@@ -36,9 +36,9 @@ Pídale a la IA:
 
 ## Paso 2. El código con aviso
 
-> Crea modelos/pixel-com-aviso.html. Es un bloque script con el código base del píxel de Meta dentro de una función que solo se ejecuta después de que la persona hace clic en Aceptar. Antes de eso, no se envía ninguna solicitud a Meta. El aviso tiene Rechazar, Aceptar y Administrar, con Rechazar y Aceptar del mismo tamaño. La elección se guarda en localStorage. Expón pixelMeta.abrir() para volver a abrir el aviso y pixelMeta.evento(nome, dados), que solo envía si la persona aceptó. Si rechaza después de haber aceptado, llama a fbq('consent','revoke') y borra _fbp y _fbc. No uses la imagen noscript.
+> Crea modelos/pixel-com-aviso.html. Es un bloque script con el código base del píxel de Meta dentro de una función que solo se ejecuta después de que la persona hace clic en Aceptar. Antes de eso, ninguna solicitud va a Meta. El aviso tiene Rechazar, Aceptar y Administrar, con Rechazar y Aceptar del mismo tamaño. La elección se guarda en localStorage. Expón pixelMeta.abrir() para volver a abrir el aviso y pixelMeta.evento(nome, dados), que solo envía si la persona aceptó. Si rechaza después de aceptar, llama a fbq('consent','revoke') y borra _fbp y _fbc. No uses la imagen noscript.
 
-**Comprobación:** abra la página con la pestaña Red del navegador abierta y filtre por `facebook`. La lista queda vacía hasta que se hace clic en Aceptar.
+**Comprobación:** abra la página con la pestaña Red del navegador abierta y filtre por `facebook`. La lista queda vacía hasta que haga clic en Aceptar.
 
 ## Paso 3. El generador
 
@@ -48,31 +48,31 @@ Pídale a la IA:
 python3 pixel.py gerar --id FB_PIXEL_ID
 ```
 
-**Comprobación:** el comando de arriba debe rechazar el pedido, porque el ID de ejemplo no es un número.
+**Comprobación:** el comando de arriba debe rechazarlo, porque el ID de ejemplo no es un número.
 
 ## Paso 4. El revisor
 
-> Crea el comando `pixel.py conferir`, que acepta una dirección o una carpeta. Para cada página, indica: ¿tiene el código principal? ¿El ID es válido y aparece una sola vez? ¿PageView aparece una sola vez? ¿El píxel espera el consentimiento? ¿Hay una imagen noscript? ¿autoConfig está desactivado? ¿Hay datos de la persona en el init? En una carpeta, cuenta cuántas páginas tienen el píxel y muestra una lista de las que no lo tienen. Ignora el código dentro de comentarios.
+> Crea el comando `pixel.py conferir`, que acepta una dirección o una carpeta. Para cada página, indica: ¿tiene el código principal? ¿El ID es válido y aparece una vez? ¿PageView aparece una vez? ¿El píxel espera el consentimiento? ¿Hay una imagen noscript? ¿autoConfig está desactivado? ¿Hay datos de la persona en el init? En la carpeta, cuenta cuántas páginas tienen el píxel y haz una lista de las que no lo tienen. Ignora el código que esté dentro de un comentario. Si la página llama a pixel-meta.js, abre ese archivo y revisa lo que contiene, sin salir de la carpeta del sitio.
 
 ## Paso 5. El sitio de práctica
 
-> Crea cuatro páginas de una panadería ficticia en exemplo/site: una correcta, una con el código pegado dos veces, una sin píxel y una con el ID de ejemplo. Usa un número que no sea de nadie, como 000000000000001.
+> Crea cinco páginas de una panadería ficticia en exemplo/site: la de inicio y la de privacidad correctas, una con el código pegado dos veces, una sin píxel y una con el ID de ejemplo. Usa un número que no sea de nadie, como 000000000000001.
 
 ```bash
 python3 pixel.py conferir exemplo/site
 ```
 
-**Comprobación:** aparece `3 de 4 páginas têm o pixel.` (3 de 4 páginas tienen el píxel.)
+**Comprobación:** aparece `4 de 5 páginas têm o pixel.` (4 de 5 páginas tienen el píxel.)
 
 ## Paso 6. Las pruebas
 
-> Escribe las pruebas con unittest. Cada caso que dice correcto o incorrecto pasa por tres entradas: una correcta, una incorrecta y la correcta escrita de otra forma.
+> Escribe las pruebas con unittest. Todo caso que diga correcto o incorrecto pasa por tres entradas: una correcta, una incorrecta y la correcta escrita de otra manera.
 
 ```bash
 python3 -m unittest discover -s testes -p 'teste_*.py'
 ```
 
-**Comprobación:** `Ran 19 tests` y `OK`.
+**Comprobación:** `Ran 22 tests` y `OK`.
 
 ## Paso 7. En su sitio
 

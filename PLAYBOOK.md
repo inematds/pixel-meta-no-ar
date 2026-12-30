@@ -11,8 +11,8 @@ pixel-meta-no-ar/
 │   ├── pixel-com-aviso.html      o código com aviso de cookies
 │   ├── privacidade.md            o texto para a página de privacidade
 │   └── PixelMeta.tsx             a chamada para Next.js
-├── exemplo/site/                 quatro páginas de treino, três com erro
-├── testes/teste_pixel.py         19 testes
+├── exemplo/site/                 cinco páginas de treino, três com erro
+├── testes/teste_pixel.py         22 testes
 └── FICHA.md                      a conferência feita por você
 ```
 
@@ -52,17 +52,17 @@ python3 pixel.py gerar --id FB_PIXEL_ID
 
 ## Passo 4. O conferente
 
-> Crie o comando `pixel.py conferir`, que aceita um endereço ou uma pasta. Para cada página, diga: tem o código principal? O ID é válido e aparece uma vez? PageView aparece uma vez? O pixel espera o consentimento? Há imagem noscript? autoConfig está desligado? Há dados da pessoa no init? Na pasta, conte quantas páginas têm o pixel e liste as que não têm. Ignore código dentro de comentário.
+> Crie o comando `pixel.py conferir`, que aceita um endereço ou uma pasta. Para cada página, diga: tem o código principal? O ID é válido e aparece uma vez? PageView aparece uma vez? O pixel espera o consentimento? Há imagem noscript? autoConfig está desligado? Há dados da pessoa no init? Na pasta, conte quantas páginas têm o pixel e liste as que não têm. Ignore código dentro de comentário. Se a página chama o pixel-meta.js, abra esse arquivo e confira o que está nele, sem sair da pasta do site.
 
 ## Passo 5. O site de treino
 
-> Crie quatro páginas de uma padaria fictícia em exemplo/site: uma certa, uma com o código colado duas vezes, uma sem pixel e uma com o ID de exemplo. Use um número que não seja de ninguém, como 000000000000001.
+> Crie cinco páginas de uma padaria fictícia em exemplo/site: a inicial e a de privacidade certas, uma com o código colado duas vezes, uma sem pixel e uma com o ID de exemplo. Use um número que não seja de ninguém, como 000000000000001.
 
 ```bash
 python3 pixel.py conferir exemplo/site
 ```
 
-**Prova:** aparece `3 de 4 páginas têm o pixel.`
+**Prova:** aparece `4 de 5 páginas têm o pixel.`
 
 ## Passo 6. Os testes
 
@@ -72,7 +72,7 @@ python3 pixel.py conferir exemplo/site
 python3 -m unittest discover -s testes -p 'teste_*.py'
 ```
 
-**Prova:** `Ran 19 tests` e `OK`.
+**Prova:** `Ran 22 tests` e `OK`.
 
 ## Passo 7. No seu site
 

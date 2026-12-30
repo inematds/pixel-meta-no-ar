@@ -486,7 +486,9 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 /* desenho pronto: .ops[data-grupo] com botões data-ver, e um [data-caso] para cada combinação */
 .lab [data-grupo]+[data-grupo]{margin-top:10px}.lab [data-caso]{margin-top:18px}.lab [data-caso] p{margin:8px 0 0;max-width:42em}
 #custos .cu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}#custos .cu-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}#custos .cu-c h3{margin:0 0 8px;font-size:1.05rem}#custos .cu-c p{margin:0;color:var(--mut)}#custos .cu-t{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}#custos table{width:100%;min-width:0;border-collapse:collapse;margin:0}#custos th,#custos td{text-align:left;vertical-align:top;padding:12px 14px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#custos tr:last-child td{border-bottom:0}#custos td:nth-child(n+3){color:var(--mut)}#custos .cu-n{margin-top:16px;color:var(--mut)}@media(max-width:640px){#custos tr:first-child{display:none}#custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos tr:last-child{border-bottom:0}#custos td{display:block;padding:2px 0;border:0}#custos td:first-child{font-weight:700}#custos td:nth-child(n+3)::before{content:attr(data-l) ': ';font-weight:600}}#custos code{display:inline-block;max-width:100%;overflow-wrap:anywhere}
-/* só as cenas deste guia */
+@media(min-width:1000px){.mapa{grid-template-columns:repeat(5,minmax(0,1fr))}.passos .passo:last-child{grid-column:1/-1}}
+#importantes h2{margin-bottom:28px}
+.questao .largo img{aspect-ratio:21/9;object-fit:cover;height:auto}
 </style>
 </head>
 <body>
@@ -528,6 +530,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 
 <main id="conteudo">
 
+
+
 <section id="resumo"><div class="wrap"><div class="col">
 <p class="kicker">Para qué sirve este kit</p>
 <p class="frase"><strong>Quieres saber qué pasa en tu sitio después de que alguien hace clic en tu anuncio.</strong> Este kit gratuito trae tres cosas:</p>
@@ -542,6 +546,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <p class="analogia"><b>Como en el día a día:</b> es el timbre de la puerta de la tienda. El volante en la calle es el anuncio; el timbre avisa que alguien entró.</p>
 </div></div></section>
 
+
+
 <section id="quem"><div class="wrap">
 <p class="kicker">Por dónde empezar</p>
 <h2>Elige la frase que va contigo</h2>
@@ -555,43 +561,47 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 </div>
 </div></section>
 
+
+
 <section id="passos"><div class="wrap">
 <figure class="largo topo-sec"><img alt="Los seis temas de la guía en tarjetas: crear, instalar, probar, pedir permiso, revisar y medir" height="788" loading="lazy" src="../assets/banner-grade-es.jpg" width="1400"/></figure>
 <hr class="risco"/>
 <p class="kicker">Cómo hacerlo</p>
 <h2>Del píxel creado a la primera visita, en 5 pasos</h2>
-<p class="sub">El paso 1 es solo tuyo, porque requiere tu cuenta. En los demás, la IA y el programa ayudan.</p>
+<p class="sub">Los pasos 1 y 4 son tuyos, porque requieren tu cuenta de Meta. En los demás, la IA y el programa ayudan.</p>
 <div class="passos">
 <article class="passo">
 <header><span class="n">1</span><h3>Crea el píxel en Meta</h3></header>
 <div class="quem"><span class="tag">Tú</span><p>Entras al Administrador de eventos, creas un conjunto de datos de tipo Web y copias su número.</p></div>
 <p class="porque"><span>Por qué</span> Ese número le dice a Meta de quién son las visitas.</p>
-<a class="ir" href="#parte-2">Hazlo ahora, en la parte 2</a></article>
+<a class="ir" href="#parte-2">Hacerlo ahora, en la parte 2</a></article>
 <article class="passo">
 <header><span class="n">2</span><h3>Arma el código con tu número</h3></header>
 <div class="quem"><span class="tag ia">La IA</span><p>Ejecuta el kit con tu número.</p></div>
-<div class="quem"><span class="tag prog">El programa</span><p>Entrega el código ya con el aviso de cookies y un texto de privacidad para ajustar.</p></div>
-<p class="porque"><span>Por qué</span> Así el píxel pide permiso desde el inicio, sin parches después.</p>
-<a class="ir" href="#parte-3">Hazlo ahora, en la parte 3</a></article>
+<div class="quem"><span class="tag prog">El programa</span><p>Entrega el código con el aviso de cookies incluido y un texto de privacidad para ajustar.</p></div>
+<p class="porque"><span>Por qué</span> Así el píxel ya pide permiso desde el inicio, sin parches después.</p>
+<a class="ir" href="#parte-3">Hacerlo ahora, en la parte 3</a></article>
 <article class="passo">
 <header><span class="n">3</span><h3>Ponlo en todas las páginas</h3></header>
-<div class="quem"><span class="tag ia">La IA</span><p>Muestra lo que va a cambiar en el sitio y, cuando aceptas, coloca el código.</p></div>
+<div class="quem"><span class="tag ia">La IA</span><p>Muestra qué va a cambiar en el sitio y, si dices que sí, coloca el código.</p></div>
 <div class="quem"><span class="tag prog">El programa</span><p>Cuenta cuántas páginas tienen el píxel y cuáles quedaron sin él.</p></div>
 <p class="porque"><span>Por qué</span> Una página sin el código no avisa nada.</p>
-<a class="ir" href="#parte-3">Hazlo ahora, en la parte 3</a></article>
+<a class="ir" href="#parte-3">Hacerlo ahora, en la parte 3</a></article>
 <article class="passo">
 <header><span class="n">4</span><h3>Prueba con tu propia visita</h3></header>
-<div class="quem"><span class="tag">Tú</span><p>Abres el sitio con la pantalla Probar eventos abierta y ves llegar el PageView una vez.</p></div>
-<p class="porque"><span>Por qué</span> Tener el código en su lugar todavía no prueba que Meta lo recibió.</p>
-<a class="ir" href="#parte-4">Hazlo ahora, en la parte 4</a></article>
+<div class="quem"><span class="tag">Tú</span><p>Abres el sitio con la pantalla Probar eventos abierta y ves que el PageView llega una vez.</p></div>
+<p class="porque"><span>Por qué</span> Tener el código en el lugar correcto todavía no prueba que Meta lo haya recibido.</p>
+<a class="ir" href="#parte-4">Hacerlo ahora, en la parte 4</a></article>
 <article class="passo">
 <header><span class="n">5</span><h3>Avisa la acción que importa</h3></header>
 <div class="quem"><span class="tag">Tú</span><p>Eliges una: compra, registro o contacto.</p></div>
 <div class="quem"><span class="tag ia">La IA</span><p>Coloca ese aviso en la página correcta.</p></div>
-<p class="porque"><span>Por qué</span> La visita muestra interés. La acción muestra resultados, y el anuncio puede enfocarse en ella.</p>
-<a class="ir" href="#parte-3">Hazlo ahora, en la parte 3</a></article>
+<p class="porque"><span>Por qué</span> La visita muestra interés. La acción muestra resultados, y a ella puede apuntar el anuncio.</p>
+<a class="ir" href="#parte-3">Hacerlo ahora, en la parte 3</a></article>
 </div>
 </div></section>
+
+
 
 <section id="jeitos"><div class="wrap">
 <p class="kicker">Las 5 preguntas</p>
@@ -599,11 +609,13 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <p class="sub">Piensa en el timbre de la tienda: qué es, dónde comprarlo, dónde fijarlo, cómo probarlo y cómo avisar a quien entra.</p>
 <nav class="trilha" aria-label="Las 5 preguntas"><a href="#parte-1">1. Qué es</a><a href="#parte-2">2. Crear</a><a href="#parte-3">3. Instalar</a><a href="#parte-4">4. Probar</a><a href="#parte-5">5. Pedir permiso</a></nav>
 
+
+
 <article class="parte" id="parte-1" aria-labelledby="p1h">
 <div class="p-topo"><div>
 <h3 class="p-tit" id="p1h">¿Qué es el píxel y por qué funciona?</h3>
-<p class="resposta">Es un pedacito de código que va <b>en tu sitio web</b>, no en tu perfil. Cuando alguien abre una página, le avisa a Meta, la empresa dueña de Facebook e Instagram. <b>Funciona porque Meta reconoce el navegador</b> y, cuando puede, conecta la visita con la cuenta de la persona y con el anuncio.</p>
-</div><figure><img alt="Celular y laptop unidos por un hilo de luz que termina en un cuadradito dorado" height="505" loading="lazy" src="../assets/parte-1.jpg" width="900"></figure></div>
+<p class="resposta">Es un fragmento de código que está <b>en tu sitio web</b>, no en tu perfil. Cuando alguien abre una página, le avisa a Meta, la empresa dueña de Facebook e Instagram. <b>Funciona porque Meta reconoce el navegador</b> y, cuando puede, relaciona la visita con la cuenta de la persona y con el anuncio.</p>
+</div><figure><img alt="Celular y computadora portátil unidos por un hilo de luz que termina en un cuadradito dorado" height="505" loading="lazy" src="../assets/parte-1.jpg" width="900"></figure></div>
 <div class="lab">
 <h4>Cambia el sitio y la visita, y mira de qué se entera Meta</h4>
 <div class="ops" data-grupo role="group" aria-label="Cómo está el sitio"><button type="button" data-ver="sem">Sitio sin píxel</button><button type="button" data-ver="nao">Con píxel, la persona lo rechazó</button><button type="button" data-ver="sim">Con píxel, la persona lo aceptó</button></div>
@@ -611,96 +623,100 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <div aria-live="polite">
 <div class="cx" data-caso="sem+olhou"><h5>Meta solo sabe del clic</h5><p>El clic ocurrió dentro de su aplicación. Lo que pasó después se quedó en tu sitio.</p></div>
 <div class="cx" data-caso="sem+comprou"><h5>Meta solo sabe del clic</h5><p>La venta existió, pero el anuncio no se lleva el crédito. Para Meta, fue solo un clic más.</p></div>
-<div class="cx" data-caso="nao+olhou"><h5>Meta solo sabe del clic</h5><p>Con el código de este kit, si la persona rechaza, el píxel ni siquiera se carga.</p></div>
+<div class="cx" data-caso="nao+olhou"><h5>Meta solo sabe del clic</h5><p>Con el código de este kit, rechazar significa que el píxel ni siquiera se carga.</p></div>
 <div class="cx" data-caso="nao+comprou"><h5>Meta solo sabe del clic</h5><p>La venta cuenta en tu caja, no en el informe de anuncios. Por eso los dos números nunca coinciden del todo.</p></div>
-<div class="cx" data-caso="sim+olhou"><h5>Meta sabe de la visita</h5><p>Recibe el aviso PageView: “página vista”. Ya puedes crear un público con quienes te visitaron.</p></div>
+<div class="cx" data-caso="sim+olhou"><h5>Meta sabe de la visita</h5><p>Recibe el aviso PageView: “página vista”. Ya puedes crear un público con quienes visitaron.</p></div>
 <div class="cx" data-caso="sim+comprou"><h5>Meta sabe de la compra, si le avisas</h5><p>Además de la visita, el sitio tiene que enviar el aviso de compra (Purchase), con el valor. Así el informe muestra qué anuncio vendió.</p></div>
 </div>
 </div>
 <div class="faca-cab"><p class="kicker">Cómo hacerlo</p>
 <h4 class="faca-t">Descubre si tu sitio ya tiene un píxel</h4></div>
 <ol class="faz">
-<li><div><h5>Le pides a la IA</h5><p>“Usa el kit para revisar si la página de inicio de mi sitio tiene el píxel de Meta.” Junto con eso, pega la dirección.</p></div><div><h5>Aparece</h5><p><code>[OK]</code>, <code>[Atención]</code> o <code>[Falta]</code> en cada línea, con la explicación.</p></div><div><h5>Si algo sale mal</h5><p>¿Leíste <code>No pude abrir la página</code>? Revisa la dirección, con https:// al principio.</p></div></li>
+<li><div><h5>Le pides a la IA</h5><p>“Usa el kit para revisar si la página de inicio de mi sitio tiene el píxel de Meta.” Junto con eso, pega la dirección.</p></div><div><h5>Aparece</h5><p><code>[OK]</code>, <code>[Atenção]</code> (atención) o <code>[Falta]</code> en cada línea, con la explicación.</p></div><div><h5>Si algo sale mal</h5><p>¿Leíste <code>Não consegui abrir a página</code> (“No pude abrir la página”)? Revisa la dirección.</p></div></li>
 </ol>
 <div class="quiz"><h4>Comprueba si quedó claro</h4>
 <p>Bia tiene una tienda solo en su perfil de Instagram, sin sitio web. ¿Dónde pone el píxel?</p>
-<div class="ops"><button type="button" data-q="La biografía no acepta código. El píxel vive en las páginas de un sitio web.">En la biografía del perfil</button><button type="button" data-q="ok|Correcto. Sin sitio web, no hay dónde ponerlo. Puede anunciar a quienes ya interactúan con su perfil, sin píxel.">En ningún lado</button><button type="button" data-q="La página de Facebook es de Meta: Meta ya sabe quién entró ahí.">En la página de Facebook</button></div>
+<div class="ops"><button type="button" data-q="La biografía no acepta código. El píxel vive en las páginas de un sitio web.">En la biografía del perfil</button><button type="button" data-q="ok|Correcto. Sin sitio web, no hay dónde ponerlo. Puede anunciar a quienes ya interactúan con el perfil, sin píxel.">En ningún lugar</button><button type="button" data-q="La página de Facebook es de Meta: ya sabe quién entró ahí.">En la página de Facebook</button></div>
 <p class="dito" aria-live="polite"></p></div>
 <div class="fundo"><h4>Más a fondo</h4>
-<details><summary>¿Qué se le envía exactamente a Meta?</summary><p>Según la <a href="https://developers.facebook.com/documentation/meta-pixel/implementation/gdpr" target="_blank" rel="noopener">documentación de Meta</a>: la dirección IP, datos del navegador, la página visitada y la anterior, el número del píxel y el identificador guardado en la cookie (un archivito que guarda el navegador). También pueden enviarse los botones en los que se hizo clic y los nombres de los campos de formularios. Lo que la persona escribió no se envía, a menos que lo configures.</p></details>
-<details><summary>¿Para qué sirve, además de contar visitas?</summary><p>Para tres cosas: ver qué anuncio dio resultado; mostrar anuncios a quienes ya visitaron el sitio; y dejar que Meta busque personas parecidas a las que compraron. El público de visitantes guarda a cada persona de <a href="https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/guides/website-custom-audiences" target="_blank" rel="noopener">1 a 180 días</a>, tú eliges.</p></details>
+<details><summary>¿Qué se le envía exactamente a Meta?</summary><p>Según la <a href="https://developers.facebook.com/documentation/meta-pixel/implementation/gdpr" target="_blank" rel="noopener">documentación de Meta</a>: la dirección IP, datos del navegador, la página visitada y la anterior, el número del píxel y el identificador guardado en la cookie (un archivito que guarda el navegador). También pueden enviarse los botones en los que se hizo clic y el nombre de los campos de formulario. Lo que la persona escribió no se envía, a menos que lo configures.</p></details>
+<details><summary>¿Para qué sirve, además de contar visitas?</summary><p>Tres cosas: ver qué anuncio dio resultado; mostrar anuncios a quienes ya visitaron el sitio; y dejar que Meta busque personas parecidas a quienes compraron. El público de visitantes guarda a cada persona de <a href="https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/guides/website-custom-audiences" target="_blank" rel="noopener">1 a 180 días</a>, tú eliges.</p></details>
 <details><summary>¿Por qué los números no coinciden con mi caja?</summary><p>Quienes rechazan las cookies o usan un bloqueador de anuncios no se cuentan. El píxel muestra la tendencia; la caja muestra la venta.</p></details>
-<details><summary>¿De qué acciones se puede avisar?</summary><p>Además de la visita, hay nombres ya definidos: compra (Purchase), registro (CompleteRegistration), contacto (Contact), interés (Lead) y <a href="https://developers.facebook.com/documentation/meta-pixel/reference" target="_blank" rel="noopener">otros de la lista oficial</a>. Empieza por la visita y por una sola acción.</p></details>
+<details><summary>¿Qué acciones se pueden avisar?</summary><p>Además de la visita, hay nombres ya definidos: compra (Purchase), registro (CompleteRegistration), contacto (Contact), interés (Lead) y <a href="https://developers.facebook.com/documentation/meta-pixel/reference" target="_blank" rel="noopener">otros de la lista oficial</a>. Empieza por la visita y por una sola acción.</p></details>
 </div>
-<p class="analogia"><b>Como en el día a día:</b> es el timbre de la tienda. El cliente entra, el timbre suena y sabes que alguien pasó por la puerta. Sin timbre, la persona entra y sale sin que nadie lo note.</p>
-<p class="guarde"><span>Recuerda esto</span> El píxel va en el sitio web. En el perfil de Instagram no existe.</p>
+<p class="analogia"><b>Como en el día a día:</b> es el timbre de la tienda. El cliente entra, suena y sabes que alguien pasó por la puerta. Sin timbre, la persona entra y sale sin que nadie lo note.</p>
+<p class="guarde"><span>Recuerda esto</span> El píxel está en el sitio web. En el perfil de Instagram no existe.</p>
 </article>
+
+
 
 <article class="parte" id="parte-2" aria-labelledby="p2h">
 <div class="p-topo"><div>
 <h3 class="p-tit" id="p2h">¿Dónde creo mi píxel?</h3>
-<p class="resposta">En el <b>Administrador de eventos</b>, la sección de Meta que recibe los avisos de tu sitio. Allí el píxel aparece con otro nombre: <b>conjunto de datos</b>. Creas uno de tipo Web y obtienes un número, el ID.</p>
-</div><figure><img alt="Organizador blanco con un cajón abierto y un cuadrito dorado dentro" height="505" loading="lazy" src="../assets/parte-2.jpg" width="900"></figure></div>
+<p class="resposta">En el <b>Administrador de eventos</b>, el área de Meta que recibe los avisos de tu sitio. Allí el píxel aparece con otro nombre: <b>conjunto de datos</b>. Creas uno de tipo Web y obtienes un número, el ID.</p>
+</div><figure><img alt="Organizador blanco con un cajón abierto y un cuadradito dorado adentro" height="505" loading="lazy" src="../assets/parte-2.jpg" width="900"></figure></div>
 <div class="lab">
-<h4>La pantalla ofrece opciones adicionales. Toca y mira qué hace cada una</h4>
-<div class="ops" data-grupo role="group" aria-label="Opción de la pantalla"><button type="button" data-ver="corr">Coincidencias avanzadas</button><button type="button" data-ver="auto">Eventos automáticos</button><button type="button" data-ver="api">API de conversiones</button></div>
+<h4>La pantalla ofrece opciones extra. Toca y mira qué hace cada una</h4>
+<div class="ops" data-grupo role="group" aria-label="Opción de la pantalla"><button type="button" data-ver="corr">Coincidencia avanzada</button><button type="button" data-ver="auto">Eventos automáticos</button><button type="button" data-ver="api">API de conversiones</button></div>
 <div aria-live="polite">
-<div class="cx" data-caso="corr"><h5>Envía datos del cliente, como el correo</h5><p>Van cifrados, para que Meta identifique mejor quién es la persona. Empieza con esta opción apagada: si la activas, tu página de privacidad tiene que explicarlo.</p></div>
-<div class="cx" data-caso="auto"><h5>Meta registra clics por su cuenta</h5><p>Parece práctico, pero llena el informe de avisos que no pediste. Empieza con esta opción apagada y avisa solo lo importante.</p></div>
-<div class="cx" data-caso="api"><h5>El servidor del sitio también avisa a Meta</h5><p>Ayuda cuando el navegador bloquea el píxel, pero requiere una instalación aparte y una clave secreta. Déjalo para cuando lo básico ya funcione.</p></div>
+<div class="cx" data-caso="corr"><h5>Envía datos del cliente, como el correo</h5><p>Van codificados, para que Meta reconozca mejor a la persona. Empieza con esto desactivado: si lo activas, avísalo en la página de privacidad.</p></div>
+<div class="cx" data-caso="auto"><h5>Meta registra clics por su cuenta</h5><p>Llena el informe de avisos que no pediste. Empieza con esto desactivado.</p></div>
+<div class="cx" data-caso="api"><h5>El servidor del sitio también avisa a Meta</h5><p>Ayuda cuando el navegador bloquea el píxel, pero requiere una instalación aparte. Déjalo para después.</p></div>
 </div>
 </div>
 <div class="faca-cab"><p class="kicker">Cómo hacerlo</p>
 <h4 class="faca-t">Sal de aquí con el número de tu píxel</h4></div>
 <ol class="faz">
-<li><div><h5>Abres</h5><p>El <a href="https://business.facebook.com/events_manager" target="_blank" rel="noopener">Administrador de eventos</a>, con la cuenta que maneja tus anuncios.</p></div><div><h5>Aparece</h5><p>La lista de tus conjuntos de datos, quizás vacía.</p></div><div><h5>Si algo falla</h5><p>¿Ya existe uno con el nombre de tu sitio? Usa ese. No crees otro.</p></div></li>
-<li><div><h5>Creas</h5><p>Elige conectar datos, marca <b>Web</b> y ponle un nombre fácil, como “Sitio de la Panadería”.</p></div><div><h5>Aparece</h5><p>El nuevo conjunto de datos y un número largo: el ID.</p></div><div><h5>Si algo falla</h5><p>¿Cambió la pantalla? Estos son los nombres que vimos el 30 de diciembre de 2026. Busca “conjunto de datos”.</p></div></li>
-<li><div><h5>Conectas</h5><p>En la configuración del negocio, conecta el conjunto de datos con tu cuenta publicitaria.</p></div><div><h5>Aparece</h5><p>La cuenta publicitaria en la lista de activos conectados.</p></div><div><h5>Si algo falla</h5><p>¿No aparece? Puede estar fuera del portafolio, la carpeta de Meta que reúne página, cuentas y píxel. Pasa la cuenta al mismo portafolio.</p></div></li>
+<li><div><h5>Tú abres</h5><p>El <a href="https://business.facebook.com/events_manager" target="_blank" rel="noopener">Administrador de eventos</a>, con la cuenta que maneja tus anuncios.</p></div><div><h5>Aparece</h5><p>La lista de tus conjuntos de datos, quizá vacía.</p></div><div><h5>Si algo sale mal</h5><p>¿Ya existe uno con el nombre de tu sitio? Usa ese. No crees otro.</p></div></li>
+<li><div><h5>Tú creas</h5><p>Elige conectar datos, marca <b>Web</b> y ponle un nombre fácil, como “Sitio de la Panadería”.</p></div><div><h5>Aparece</h5><p>El conjunto de datos nuevo y un número largo: el ID.</p></div><div><h5>Si algo sale mal</h5><p>¿Cambió la pantalla? Los nombres son los que vimos el 30 de diciembre de 2026. Busca “conjunto de datos”.</p></div></li>
+<li><div><h5>Tú conectas</h5><p>En la configuración del negocio, conecta el conjunto de datos a tu cuenta publicitaria.</p></div><div><h5>Aparece</h5><p>La cuenta publicitaria en la lista de activos conectados.</p></div><div><h5>Si algo sale mal</h5><p>¿No aparece? Puede estar fuera del portafolio, la carpeta de Meta que reúne página, cuentas y píxel. Mira “La cuenta publicitaria no aparece”, justo abajo.</p></div></li>
 </ol>
 <div class="quiz"><h4>Comprueba si quedó claro</h4>
 <p>Rui creó el píxel, pero su cuenta publicitaria no aparece para conectarla. ¿Qué revisa primero?</p>
-<div class="ops"><button type="button" data-q="ok|Correcto. El píxel y la cuenta publicitaria tienen que estar en el mismo portafolio.">Si la cuenta está en el portafolio</button><button type="button" data-q="El código todavía ni entra en juego. El problema está dentro de Meta.">Si el código está en el sitio</button><button type="button" data-q="Que un anuncio esté aprobado no cambia lo que aparece para conectar.">Si el anuncio fue aprobado</button></div>
+<div class="ops"><button type="button" data-q="ok|Correcto. Fue lo que trabó nuestra instalación. Si la cuenta es de otra empresa, la solución es el acceso de socio.">Si la cuenta está en su portafolio</button><button type="button" data-q="El código todavía ni entra en la historia. El problema está dentro de Meta.">Si el código está en el sitio</button><button type="button" data-q="Que aprueben un anuncio no cambia lo que aparece para conectar.">Si aprobaron el anuncio</button></div>
 <p class="dito" aria-live="polite"></p></div>
 <div class="fundo"><h4>Más a fondo</h4>
-<details><summary>¿El píxel y el conjunto de datos son lo mismo?</summary><p>Para quien empieza, sí. El conjunto de datos es la caja que recibe avisos del sitio, de la aplicación y de la tienda. El píxel es la forma en que el sitio manda sus avisos a esa caja.</p></details>
+<details><summary>La cuenta publicitaria no aparece. ¿Dónde hago clic?</summary><p>En la configuración del negocio, abre Cuentas y luego Cuentas publicitarias. Si la tuya no está en la lista, está fuera del portafolio. El botón Agregar permite traer una cuenta que ya es tuya o pedir acceso a la de otra persona. Para traerla, necesitas tener control total del portafolio y ser administrador de la cuenta. Lee la pantalla antes de confirmar: es posible que este cambio no se pueda deshacer. Si la cuenta es de la agencia, pídele que use tu píxel como socia, sin cambiar de dueño. Los nombres pueden variar, y no llegamos a terminar este paso en nuestra instalación.</p></details>
+<details><summary>¿Píxel y conjunto de datos son lo mismo?</summary><p>Para quien empieza, sí. El conjunto de datos es la caja que recibe avisos del sitio, de la aplicación y de la tienda. El píxel es la forma en que el sitio envía sus avisos a esa caja.</p></details>
 <details><summary>¿Necesito un píxel para cada sitio?</summary><p>Uno por negocio suele bastar, y así Meta aprende con todo junto. Sepáralos cuando sean negocios distintos o cuando vayas a vender uno de ellos.</p></details>
-<details><summary>¿Quién debe ser el dueño del píxel?</summary><p>Tú, no la agencia. Créalo en tu portafolio y da acceso a quien vaya a ayudar. Si la agencia se va, el historial se queda contigo.</p></details>
+<details><summary>¿Quién debe ser el dueño del píxel?</summary><p>Tú, no la agencia. Créalo en tu portafolio y da acceso a quien vaya a ayudarte. Si la agencia se va, el historial se queda contigo.</p></details>
 <details><summary>¿Esto pasó de verdad?</summary><p>Sí. En la instalación que dio origen a esta guía, la primera cuenta publicitaria elegida estaba fuera del portafolio, y Meta no dejó conectarla.</p></details>
 </div>
 <p class="analogia"><b>Como en el día a día:</b> es como pedir una línea de teléfono. Recibes un número propio, y solo después instalas el aparato en casa.</p>
-<p class="guarde"><span>Recuerda esto</span> Crea el píxel en tu portafolio, junto con la cuenta publicitaria.</p>
+<p class="guarde"><span>Recuerda esto</span> Crea el píxel en tu portafolio y revisa que la cuenta publicitaria esté ahí.</p>
 </article>
+
+
 
 <article class="parte" id="parte-3" aria-labelledby="p3h">
 <div class="p-topo"><div>
 <h3 class="p-tit" id="p3h">¿Cómo entra el píxel en mi sitio?</h3>
-<p class="resposta">El código va <b>en la parte de arriba de todas las páginas</b>, una sola vez en cada una. Si el sitio usa un encabezado común, lo pones ahí y aparece en todas. El kit arma el código con tu número y el aviso de cookies.</p>
-</div><figure><img alt="Filas de páginas blancas con un cuadradito dorado arriba, menos una, al frente" height="505" loading="lazy" src="../assets/parte-3.jpg" width="900"></figure></div>
+<p class="resposta">El código va <b>en la parte de arriba de todas las páginas</b>, una vez en cada una, en una zona que el visitante no ve. El kit arma ese código con tu número y el aviso de cookies.</p>
+</div><figure><img alt="Filas de páginas blancas con un cuadrito dorado arriba, menos una, al frente" height="505" loading="lazy" src="../assets/parte-3.jpg" width="900"></figure></div>
 <div class="lab">
 <h4>¿Cómo es tu sitio? Mira dónde va el código</h4>
-<div class="ops" data-grupo role="group" aria-label="Tipo de sitio"><button type="button" data-ver="pronto">Tienda o sitio ya hecho</button><button type="button" data-ver="html">Páginas propias</button><button type="button" data-ver="prog">Sitio armado por programa</button></div>
+<div class="ops" data-grupo role="group" aria-label="Tipo de sitio"><button type="button" data-ver="pronto">Tienda o sitio ya armado</button><button type="button" data-ver="html">Páginas propias</button><button type="button" data-ver="prog">Sitio creado con un programa</button></div>
 <div aria-live="polite">
-<div class="cx" data-caso="pronto"><h5>Busca el campo del píxel en la configuración</h5><p>Muchas plataformas piden solo el número. Usa el campo <b>o</b> el código del kit, nunca los dos; si no, la visita cuenta doble. Si usas el campo, el aviso de cookies es el de la plataforma.</p></div>
-<div class="cx" data-caso="html"><h5>Arriba en cada archivo</h5><p>El código va antes del final del encabezado de la página. Después el kit cuenta cuántas páginas quedaron sin él.</p></div>
-<div class="cx" data-caso="prog"><h5>En la plantilla que usan todas las páginas</h5><p>Lo pones una vez en la plantilla principal, y el programa lo repite en todas. Las páginas sueltas, fuera de la plantilla, quedan sin él: revísalas.</p></div>
+<div class="cx" data-caso="pronto"><h5>Busca el campo del píxel en la configuración</h5><p>Muchas plataformas piden solo el número. Usa el campo <b>o</b> el código del kit, nunca los dos. Si usas el campo, prueba el aviso de cookies de la plataforma: recházalas y revisa que no llegue nada a Probar eventos.</p></div>
+<div class="cx" data-caso="html"><h5>Arriba en cada archivo</h5><p>La IA pone el código, y el kit cuenta cuántas páginas quedaron sin él.</p></div>
+<div class="cx" data-caso="prog"><h5>En la plantilla que usan todas las páginas</h5><p>El código entra una vez en la plantilla y se repite en todas. Las páginas sueltas, fuera de la plantilla, quedan sin él.</p></div>
 </div>
 </div>
 <div class="faca-cab"><p class="kicker">Cómo hacerlo</p>
 <h4 class="faca-t">Pon el píxel en todas las páginas</h4></div>
 <ol class="faz">
-<li><div><h5>Le pides a la IA</h5><p>“Genera el código del kit con este ID y ponlo en todas las páginas de mi sitio. Muestra antes lo que va a cambiar.”</p></div><div><h5>Aparece</h5><p><code>Listo, con el ID terminado en…</code> y la lista de lo que se va a cambiar.</p></div><div><h5>Si sale mal</h5><p>¿Leíste <code>El ID del píxel tiene solo números</code>? Cópialo de nuevo desde el Administrador de eventos.</p></div></li>
-<li><div><h5>Le pides a la IA</h5><p>“Revisa la carpeta del sitio con el kit.”</p></div><div><h5>Aparece</h5><p><code>12 de 12 páginas tienen el píxel.</code> El total es el de tu sitio.</p></div><div><h5>Si sale mal</h5><p>¿Apareció <code>Sin el píxel:</code>? Pide que lo incluya en las páginas de la lista.</p></div></li>
-<li><div><h5>Publicas el sitio</h5><p>De la misma forma en que siempre lo publicas.</p></div><div><h5>Aparece</h5><p>El aviso de cookies en la primera visita.</p></div><div><h5>Si sale mal</h5><p>¿No apareció? Abre una ventana de incógnito: puede que ya hayas elegido antes.</p></div></li>
+<li><div><h5>Le pides a la IA</h5><p>“Genera el código del kit con este ID y ponlo en todas las páginas de mi sitio. Antes, muéstrame qué va a cambiar.”</p></div><div><h5>Aparece</h5><p><code>Pronto, com o ID terminado em…</code> (“listo, con el ID terminado en…”) y la lista de lo que se va a cambiar.</p></div><div><h5>Si algo sale mal</h5><p>¿Viste <code>O ID do pixel tem só números</code> (“El ID del píxel tiene solo números”)? Cópialo otra vez desde el Administrador de eventos.</p></div></li>
+<li><div><h5>Le pides a la IA</h5><p>“Revisa la carpeta del sitio con el kit.”</p></div><div><h5>Aparece</h5><p><code>12 de 12 páginas têm o pixel.</code> (“12 de 12 páginas tienen el píxel”) El total es el de tu sitio.</p></div><div><h5>Si algo sale mal</h5><p>¿Apareció <code>Sem o pixel:</code> (“Sin el píxel”)? Antes de pegarlo, prueba la página en Probar eventos: el píxel puede venir de otro lado.</p></div></li>
 </ol>
 <div class="quiz"><h4>Comprueba si quedó claro</h4>
-<p>Lia puso el número en el campo de la tienda y también pegó el código arriba. ¿Qué pasa?</p>
-<div class="ops"><button type="button" data-q="Repetir no mejora nada. Solo ensucia el informe.">El píxel se vuelve más fuerte</button><button type="button" data-q="No es motivo de bloqueo. Es un error de conteo.">Meta bloquea la cuenta</button><button type="button" data-q="ok|Correcto. Son dos avisos para la misma visita. Quédate con uno de los dos.">La visita cuenta doble</button></div>
+<p>Lia puso el número en el campo de la tienda y también pegó el código arriba en la página. ¿Qué pasa?</p>
+<div class="ops"><button type="button" data-q="Solo une los avisos que tienen la misma marca. El código pegado dos veces no la tiene.">Meta junta los dos en uno solo</button><button type="button" data-q="Los dos funcionan, y ese es el problema.">Solo funciona el del campo</button><button type="button" data-q="ok|Correcto. Son dos avisos por la misma visita. Quédate con uno de los dos.">La visita cuenta doble</button></div>
 <p class="dito" aria-live="polite"></p></div>
 <div class="fundo"><h4>Para saber más</h4>
-<details><summary>¿Cómo fue en una instalación real?</summary><p>El 30 de diciembre de 2026, en un portal armado por programa, 441 de 443 páginas recibieron el píxel con un solo cambio en la plantilla. Las dos que faltaron eran páginas internas de error. Las páginas sueltas, fuera de la plantilla, también quedaron sin él y entraron en la lista para después.</p></details>
-<details><summary>Uso el Administrador de etiquetas de Google. ¿Y entonces?</summary><p>Funciona. Pones el código del píxel ahí dentro, y no en la página. El kit avisa cuando ve el Administrador de etiquetas, pero no puede ver lo que hay dentro.</p></details>
-<details><summary>¿Cómo aviso de una compra o un registro?</summary><p>Pídele a la IA: “En la página de agradecimiento, avisa la compra con el valor.” El código del kit solo envía ese aviso si la persona aceptó las cookies.</p></details>
-<details><summary>¿Y la imagen de respaldo que viene en el código de Meta?</summary><p>El código original trae una imagen invisible para navegadores sin JavaScript. Le avisa a Meta sin preguntar nada, por eso el kit no la usa: solo envía el aviso de visita (<code>PageView</code>), después del sí.</p></details>
+<details><summary>¿Cómo fue en una instalación real?</summary><p>El 30 de diciembre de 2026, en un portal creado con un programa, 441 de 443 páginas recibieron el píxel con un solo cambio en la plantilla. Las dos que faltaron eran páginas internas de error. Las páginas sueltas, fuera de la plantilla, también quedaron sin él y pasaron a la lista para después.</p></details>
+<details><summary>Uso el Administrador de etiquetas de Google. ¿Qué hago?</summary><p>Funciona. Pones el código del píxel ahí dentro, y no en la página. El kit avisa cuando detecta el Administrador de etiquetas, pero no puede ver lo que hay dentro: revísalo en Probar eventos.</p></details>
+<details><summary>¿Cómo aviso de una compra o un registro?</summary><p>Pídele a la IA: “En la página de agradecimiento, avisa de la compra con el valor.” El código del kit solo envía ese aviso si la persona aceptó las cookies.</p></details>
+<details><summary>¿Y la imagen de respaldo que trae el código de Meta?</summary><p>El código original trae una imagen invisible para navegadores sin JavaScript. Esa imagen avisa a Meta sin preguntar nada, por eso el kit no la usa: solo envía el aviso de visita (<code>PageView</code>), después del sí.</p></details>
 </div>
 <p class="analogia"><b>Como en el día a día:</b> es el sello en la parte de arriba de cada hoja del talonario. Una hoja sin sello no cuenta; una con dos sellos cuenta mal.</p>
 <p class="guarde"><span>Recuerda esto</span> Una vez en cada página, en todas las páginas.</p>
@@ -709,7 +725,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <article class="parte" id="parte-4" aria-labelledby="p4h">
 <div class="p-topo"><div>
 <h3 class="p-tit" id="p4h">¿Cómo sé que está funcionando?</h3>
-<p class="resposta">Abres tu sitio con la pantalla <b>Probar eventos</b> abierta y miras si llega la visita. El aviso correcto se llama <b>PageView</b>, “página vista”, y aparece una vez por cada página que abres.</p>
+<p class="resposta">Abres tu sitio con la pantalla <b>Probar eventos</b> abierta y miras si llega la visita. El aviso correcto se llama <b>PageView</b>, “página vista”, y aparece una vez por cada página abierta.</p>
 </div><figure><img alt="Botón de timbre conectado por un cable a un foco verde encendido" height="505" loading="lazy" src="../assets/parte-4.jpg" width="900"></figure></div>
 <div class="lab">
 <h4>¿Qué apareció en tu prueba? Toca y entiende</h4>
@@ -718,63 +734,67 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <div class="cx" data-caso="nada"><h5>El aviso no salió o fue bloqueado</h5><p>¿Aceptaste las cookies? ¿Tienes activado un bloqueador de anuncios? Desactívalo, abre de nuevo y revisa si la publicación ya terminó.</p></div>
 <div class="cx" data-caso="um"><h5>Está bien</h5><p>Una página abierta, un aviso. Abre otra página del sitio y mira cómo llega uno más.</p></div>
 <div class="cx" data-caso="dois"><h5>El píxel está repetido</h5><p>El código se pegó dos veces, o está en la página y también en el campo de la plataforma. Quita uno.</p></div>
-<div class="cx" data-caso="clique"><h5>Son los eventos automáticos</h5><p>En nuestra prueba aparecieron incluso con la opción desactivada en el panel. Meta documenta una línea de código que desactiva esto, y el kit ya la trae. Todavía no hemos medido esa línea con un píxel real.</p></div>
+<div class="cx" data-caso="clique"><h5>Son los eventos automáticos</h5><p>En nuestra prueba aparecieron incluso con la opción desactivada en el panel. Meta documenta una línea de código que desactiva eso, y el kit ya la incluye. Todavía no medimos esa línea con un píxel real.</p></div>
 </div>
 </div>
 <div class="faca-cab"><p class="kicker">Cómo hacerlo</p>
 <h4 class="faca-t">Mira llegar tu propia visita</h4></div>
 <ol class="faz">
-<li><div><h5>Tú abres</h5><p>En el Administrador de eventos, tu conjunto de datos y la pestaña <b>Probar eventos</b>. Pon ahí la dirección del sitio.</p></div><div><h5>Aparece</h5><p>Tu sitio, en una pestaña nueva.</p></div><div><h5>Si algo sale mal</h5><p>¿No encuentras la pestaña? Primero elige el conjunto de datos en la lista.</p></div></li>
-<li><div><h5>Tú aceptas</h5><p>Las cookies de publicidad en el aviso de tu sitio.</p></div><div><h5>Aparece</h5><p><code>PageView</code> en la pantalla de prueba, en unos instantes.</p></div><div><h5>Si algo sale mal</h5><p>¿No llegó nada? Espera unos minutos y recarga. Después, desactiva el bloqueador de anuncios.</p></div></li>
-<li><div><h5>Le pides a la IA</h5><p>“Revisa la página publicada con el kit.”</p></div><div><h5>Aparece</h5><p><code>[OK] Avisa la visita (PageView) una vez.</code></p></div><div><h5>Si algo sale mal</h5><p>¿Apareció <code>[Atención]</code> o <code>[Falta]</code>? La frase de al lado dice qué arreglar.</p></div></li>
+<li><div><h5>Abres</h5><p>En el Administrador de eventos, tu conjunto de datos y la pestaña <b>Probar eventos</b>. Pon ahí la dirección del sitio.</p></div><div><h5>Aparece</h5><p>Tu sitio, en una pestaña nueva.</p></div><div><h5>Si sale mal</h5><p>¿No encuentras la pestaña? Primero elige el conjunto de datos en la lista.</p></div></li>
+<li><div><h5>Aceptas</h5><p>Las cookies de publicidad en el aviso de tu sitio.</p></div><div><h5>Aparece</h5><p><code>PageView</code> en la pantalla de prueba, en unos instantes.</p></div><div><h5>Si sale mal</h5><p>¿No llegó nada? Espera unos minutos y recarga. Después, desactiva el bloqueador de anuncios.</p></div></li>
+<li><div><h5>Le pides a la IA</h5><p>“Revisa la página publicada con el kit.”</p></div><div><h5>Aparece</h5><p><code>[OK] Avisa a visita (PageView) uma vez.</code> (“avisa la visita una vez”)</p></div><div><h5>Si sale mal</h5><p>¿Apareció <code>[Atenção]</code> (atención) o <code>[Falta]</code>? La frase de al lado dice qué arreglar.</p></div></li>
 </ol>
 <div class="quiz"><h4>Comprueba si quedó claro</h4>
 <p>Téo publicó y, un minuto después, el sitio todavía muestra la versión anterior. ¿Qué hace?</p>
-<div class="ops"><button type="button" data-q="El píxel no es el problema: la página nueva todavía no llegó.">Crea otro píxel</button><button type="button" data-q="ok|Correcto. La publicación tarda un poco. En la instalación que medimos, fue poco más de un minuto.">Espera y recarga</button><button type="button" data-q="Así tendría dos, y la visita contaría doble.">Pega el código de nuevo</button></div>
+<div class="ops"><button type="button" data-q="El píxel no es el problema: la página nueva todavía no llegó.">Crea otro píxel</button><button type="button" data-q="ok|Correcto. La publicación tarda un poco en llegar a todos.">Espera y recarga</button><button type="button" data-q="Así tendría dos, y la visita contaría doble.">Pega el código otra vez</button></div>
 <p class="dito" aria-live="polite"></p></div>
 <div class="fundo"><h4>Más a fondo</h4>
 <details><summary>¿El kit reemplaza la prueba de Meta?</summary><p>No. El kit lee lo que está escrito en la página: si el código existe, si está repetido, si espera el sí. Solo Meta muestra si el aviso llegó. Usa los dos.</p></details>
-<details><summary>¿Cómo reviso sin el kit?</summary><p>Mira el código fuente de la página en el navegador y busca “fbevents”. Meta también tiene una <a href="https://developers.facebook.com/documentation/meta-pixel/support/meta-ads-data-advisor" target="_blank" rel="noopener">extensión para Chrome</a> que muestra los avisos de cada página.</p></details>
-<details><summary>¿La prueba es igual a la vida real?</summary><p>Casi. La propia Meta advierte que la pantalla de prueba puede mostrar cosas distintas a las del día a día. Vuelve a mirar al día siguiente, con visitas de verdad.</p></details>
+<details><summary>¿Cómo lo reviso sin el kit?</summary><p>Mira el código fuente de la página en el navegador y busca “fbevents”. Meta también tiene una <a href="https://developers.facebook.com/documentation/meta-pixel/support/meta-ads-data-advisor" target="_blank" rel="noopener">extensión para Chrome</a> que muestra los avisos de cada página.</p></details>
+<details><summary>¿La prueba es igual a la vida real?</summary><p>Casi. La propia Meta avisa que la pantalla de prueba puede mostrar cosas distintas a las del día a día. Vuelve a mirar al día siguiente, con visitas de verdad.</p></details>
 </div>
-<p class="analogia"><b>Como en el día a día:</b> instalas el timbre, sales a la vereda y lo aprietas. Si sonó adentro una vez, está listo.</p>
+<p class="analogia"><b>Como en el día a día:</b> instalas el timbre, sales a la vereda y lo presionas. Si sonó adentro una vez, está listo.</p>
 <p class="guarde"><span>Recuerda esto</span> Solo está listo cuando tu visita aparece en Meta, una vez.</p>
 </article>
 
+
+
 <article class="parte" id="parte-5" aria-labelledby="p5h">
 <div class="p-topo"><div>
-<h3 class="p-tit" id="p5h">¿Puedo registrar quién entra en mi sitio web?</h3>
-<p class="resposta">Pide permiso antes. El pixel usa una cookie de publicidad, y la ANPD, el organismo que se encarga de la ley de datos en Brasil, dice que <b>el consentimiento suele ser el camino más adecuado</b> para esa cookie. En el kit, el pixel solo se activa después de “Aceitar”.</p>
+<h3 class="p-tit" id="p5h">¿Puedo registrar quién entra a mi sitio?</h3>
+<p class="resposta">Pide permiso antes. El píxel usa una cookie de publicidad, y la ANPD, el organismo que vela por la ley de datos en Brasil, dice que <b>el consentimiento suele ser la vía más adecuada</b> para esa cookie. En el kit, el píxel solo se activa después de “Aceitar”.</p>
 </div><figure><img alt="Dos botones grandes encendidos, uno rojo y uno azul, del mismo tamaño" height="505" loading="lazy" src="../assets/parte-5.jpg" width="900"></figure></div>
 <div class="lab">
-<h4>Ponte en el lugar del visitante y mira qué hace el código del kit</h4>
-<div class="ops" data-grupo role="group" aria-label="Elección del visitante"><button type="button" data-ver="nada">Todavía no elegí</button><button type="button" data-ver="sim">Aceptar</button><button type="button" data-ver="nao">Rechazar</button><button type="button" data-ver="volta">Acepté y cambié de opinión</button></div>
+<h4>Ponte en el lugar del visitante y mira lo que hace el código del kit</h4>
+<div class="ops" data-grupo role="group" aria-label="Elección del visitante"><button type="button" data-ver="nada">Todavía no elegí</button><button type="button" data-ver="sim">“Aceitar”</button><button type="button" data-ver="nao">“Recusar”</button><button type="button" data-ver="volta">Acepté y cambié de idea</button></div>
 <div aria-live="polite">
-<div class="cx" data-caso="nada"><h5>El pixel queda detenido</h5><p>Aparece el aviso y no se le pide nada a Meta. El sitio funciona con normalidad.</p></div>
-<div class="cx" data-caso="sim"><h5>El pixel se activa y avisa la visita</h5><p>La elección queda guardada en el navegador, y el aviso no vuelve en cada página.</p></div>
-<div class="cx" data-caso="nao"><h5>El pixel no se carga</h5><p>Ni siquiera se descarga el programa de Meta. El aviso desaparece y no insiste.</p></div>
-<div class="cx" data-caso="volta"><h5>El pixel se detiene</h5><p>Los avisos se detienen, y las cookies del pixel se borran del navegador. Lo que ya se envió sigue en manos de Meta.</p></div>
+<div class="cx" data-caso="nada"><h5>El píxel no hace nada</h5><p>Aparece el aviso y no se le pide nada a Meta. El sitio funciona normalmente.</p></div>
+<div class="cx" data-caso="sim"><h5>El píxel se activa y avisa de la visita</h5><p>La elección queda guardada en el navegador, y el aviso no vuelve a salir en cada página.</p></div>
+<div class="cx" data-caso="nao"><h5>El píxel no se carga</h5><p>Ni siquiera se descarga el programa de Meta. El aviso desaparece y no insiste.</p></div>
+<div class="cx" data-caso="volta"><h5>El píxel se detiene</h5><p>Los avisos se detienen, y las cookies del píxel se borran del navegador. Lo que ya se envió sigue en manos de Meta.</p></div>
 </div>
 </div>
 <div class="faca-cab"><p class="kicker">Cómo hacerlo</p>
 <h4 class="faca-t">Deja listos el aviso y la página de privacidad</h4></div>
 <ol class="faz">
-<li><div><h5>Le pides a la IA</h5><p>“Pon en el pie de página un enlace para que la persona pueda cambiar su elección de cookies.”</p></div><div><h5>Aparece</h5><p>El enlace “Preferências de cookies” en todas las páginas.</p></div><div><h5>Si algo sale mal</h5><p>¿Hiciste clic y no se abrió nada? A esa página le falta el código del kit.</p></div></li>
-<li><div><h5>Le pides a la IA</h5><p>“Adapta el texto de privacidad del kit a mi sitio web.”</p></div><div><h5>Aparece</h5><p>Un texto que dice qué se envía, a quién y cómo rechazarlo.</p></div><div><h5>Si algo sale mal</h5><p>¿Quedó algo entre corchetes? Falta un dato tuyo, como el correo de contacto.</p></div></li>
-<li><div><h5>Haces la prueba</h5><p>En una ventana de incógnito, rechaza. Mira la pantalla “Testar eventos”.</p></div><div><h5>Aparece</h5><p>Ningún aviso nuevo.</p></div><div><h5>Si algo sale mal</h5><p>¿Llegó un aviso? Hay otro pixel en el sitio. Pídele a la IA que revise la carpeta.</p></div></li>
+<li><div><h5>Le pides a la IA</h5><p>“Pon en el pie de página un enlace para que la persona pueda cambiar su elección de cookies.”</p></div><div><h5>Aparece</h5><p>El enlace “Preferências de cookies” en todas las páginas.</p></div><div><h5>Si algo falla</h5><p>¿Hiciste clic y no se abrió nada? A esa página le falta el código del kit.</p></div></li>
+<li><div><h5>Le pides a la IA</h5><p>“Adapta el texto de privacidad del kit a mi sitio.”</p></div><div><h5>Aparece</h5><p>Un texto que dice qué se envía, a quién y cómo rechazarlo.</p></div><div><h5>Si algo falla</h5><p>¿Quedó algo entre corchetes? Falta un dato tuyo, como el correo de contacto.</p></div></li>
+<li><div><h5>Haces la prueba</h5><p>En una ventana de incógnito, rechaza. Mira la pantalla para probar eventos.</p></div><div><h5>Aparece</h5><p>Ningún aviso nuevo.</p></div><div><h5>Si algo falla</h5><p>¿Llegó un aviso? Hay otro píxel en el sitio. Pide a la IA que revise la carpeta.</p></div></li>
 </ol>
 <div class="quiz"><h4>Comprueba si quedó claro</h4>
-<p>Un sitio web muestra solo el botón “Estoy de acuerdo”. ¿Qué falta, según la ANPD?</p>
-<div class="ops"><button type="button" data-q="El problema no es la apariencia.">Un texto más bonito</button><button type="button" data-q="Eso solo recogería más datos.">Pedir el correo de la persona</button><button type="button" data-q="ok|Correcto. Si no se puede rechazar, el consentimiento no es libre.">Una forma de rechazar</button></div>
+<p>Un sitio muestra solo el botón “Estoy de acuerdo”. ¿Qué falta, según la ANPD?</p>
+<div class="ops"><button type="button" data-q="Que desaparezca solo no es una elección de la persona.">Un plazo para que el aviso desaparezca</button><button type="button" data-q="Eso solo serviría para recoger más datos.">Pedir el correo de la persona</button><button type="button" data-q="ok|Correcto. Sin poder rechazar, el consentimiento no es libre.">Una forma de rechazar</button></div>
 <p class="dito" aria-live="polite"></p></div>
 <div class="fundo"><h4>Más a fondo</h4>
-<details><summary>¿Dónde dice eso la ANPD?</summary><p>En la <a href="https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-cookies-e-protecao-de-dados-pessoais.pdf" target="_blank" rel="noopener">guía de cookies</a> (octubre de 2022): páginas 24 y 25, sobre publicidad; página 33, sobre lo que se debe evitar en el aviso, como un botón único, la opción de rechazo escondida y las cookies activadas de fábrica. Es una orientación, y cada caso puede tener algún detalle. Si tienes dudas, habla con un abogado.</p></details>
-<details><summary>Mi sitio web recibe gente de Europa. ¿Cambia algo?</summary><p>La ley de allá, el GDPR, es exigente con el consentimiento. Meta <a href="https://developers.facebook.com/documentation/meta-pixel/implementation/gdpr" target="_blank" rel="noopener">describe</a> cómo frenar el pixel hasta recibir el sí. El kit va un paso más allá: ni siquiera carga el pixel antes.</p></details>
-<details><summary>Ya tengo un aviso de cookies. ¿Uso el del kit?</summary><p>Usa solo uno. Si el tuyo ya bloquea las cookies de publicidad hasta recibir el sí, quédate con él y activa el pixel desde ahí. Dos avisos confunden.</p></details>
+<details><summary>¿Dónde dice eso la ANPD?</summary><p>En la <a href="https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-cookies-e-protecao-de-dados-pessoais.pdf" target="_blank" rel="noopener">guía de cookies</a> (octubre de 2022): páginas 24 y 25, sobre publicidad; página 33, sobre lo que conviene evitar en el aviso, como un botón único, un rechazo escondido y cookies activadas de fábrica. Es una orientación, y cada caso puede tener algún detalle. Si tienes dudas, habla con un abogado.</p></details>
+<details><summary>A mi sitio entra gente de Europa. ¿Cambia algo?</summary><p>La ley de allá, el GDPR, es exigente con el consentimiento. Meta <a href="https://developers.facebook.com/documentation/meta-pixel/implementation/gdpr" target="_blank" rel="noopener">explica</a> cómo frenar el píxel hasta que la persona diga que sí. El kit va un paso más allá: ni siquiera carga el píxel antes.</p></details>
+<details><summary>Ya tengo un aviso de cookies. ¿Uso el del kit?</summary><p>Usa solo uno. Si el tuyo ya bloquea las cookies de publicidad hasta que la persona acepte, quédate con ese y activa el píxel desde ahí. Dos avisos confunden.</p></details>
 </div>
-<p class="analogia"><b>Como en el día a día:</b> quien toca tu timbre sabe que vas a oírlo. A quien se filma en la puerta hay que avisarle con un cartelito.</p>
-<p class="guarde"><span>Recuerda esto</span> Primero el sí de la persona, después el pixel.</p>
+<p class="analogia"><b>Como en el día a día:</b> quien toca tu timbre sabe que lo vas a escuchar. A quien se filma en la puerta hay que avisarle con un cartelito.</p>
+<p class="guarde"><span>Recuerda esto</span> Primero el sí de la persona, después el píxel.</p>
 </article>
+
+
 
 <div class="lado"><h3>Las 5 preguntas una junto a otra</h3>
 <div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Parte</th><th>Dónde ocurre</th><th>Quién lo hace</th><th>Está listo cuando</th></tr></thead><tbody>
@@ -785,6 +805,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <tr><th>5 · Pedir permiso</th><td data-c="Dónde ocurre">Aviso y privacidad</td><td data-c="Quién lo hace">La IA, y tú revisas</td><td data-c="Está listo cuando">Quien rechaza no genera ningún aviso</td></tr>
 </tbody></table></div></div>
 </div></section>
+
+
 
 <section id="importantes"><div class="wrap">
 <p class="kicker">Cuestiones importantes</p>
@@ -831,6 +853,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 </div>
 </div></section>
 
+
+
 <section id="custos"><div class="wrap">
 <p class="kicker">Cuánto cuesta</p>
 <h2>Qué es gratis y qué pagas</h2>
@@ -851,6 +875,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 </table></div>
 <p class="cu-n">El kit no tiene un modelo fijo en el código: lo eliges tú, en el programa de IA que uses.</p>
 </div></section>
+
+
 
 <section id="precisa"><div class="wrap">
 <p class="kicker">Antes de instalar</p>
@@ -877,33 +903,37 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 </div>
 </div></section>
 
+
+
 <section id="kit"><div class="wrap">
 <p class="kicker">Qué incluye el kit</p>
 <h2>Todo lo que recibes, en una lista</h2>
-<p class="sub">Este kit sirve para que pongas el píxel de Meta en tu sitio de la forma correcta y sepas que está funcionando. Para eso, recibes todo lo que está en la lista de abajo, gratis, en una sola carpeta.</p>
+<p class="sub">Este kit sirve para poner el píxel de Meta en tu sitio de la forma correcta y saber que está funcionando. Para eso, recibes todo lo que está en la lista de abajo, gratis, en una sola carpeta.</p>
 <div class="duas">
 <div class="bloco"><h3>Un programa que hace 2 cosas</h3><ul class="lista sim">
-<li><div><strong>Armador del código</strong><span>junta tu número, el aviso de cookies en portugués, inglés o español y el píxel que espera el sí.</span></div></li>
-<li><div><strong>Revisor del sitio</strong><span>revisa una página publicada o la carpeta entera y dice qué está bien, qué falta y qué está repetido.</span></div></li>
+<li><div><strong>Armador del código</strong><span>une tu número, el aviso de cookies en portugués, inglés o español y el píxel que espera el sí.</span></div></li>
+<li><div><strong>Verificador del sitio</strong><span>revisa una página en línea o la carpeta entera y dice qué está bien, qué falta y qué está repetido.</span></div></li>
 </ul></div>
 <div class="bloco"><h3>Y lo que viene además</h3><ul class="lista sim">
-<li><div><strong>Texto de privacidad</strong><span>un modelo para ajustar, que les explica el píxel a tus visitantes.</span></div></li>
-<li><div><strong>Pieza para sitios en Next.js</strong><span>para quien tiene el sitio armado con ese programa.</span></div></li>
-<li><div><strong>Ficha de revisión</strong><span>la lista de lo que hay que marcar, desde la creación hasta la prueba.</span></div></li>
-<li><div><strong>Sitio de práctica</strong><span>una panadería de mentira con tres errores para que los encuentres.</span></div></li>
+<li><div><strong>Texto de privacidad</strong><span>un modelo para ajustar, que explica el píxel a tus visitantes.</span></div></li>
+<li><div><strong>Pieza para sitio en Next.js</strong><span>para quien tiene el sitio hecho con ese programa.</span></div></li>
+<li><div><strong>Ficha de verificación</strong><span>la lista de lo que hay que marcar, desde la creación hasta la prueba.</span></div></li>
+<li><div><strong>Sitio de práctica</strong><span>una panadería ficticia con tres errores para que los encuentres.</span></div></li>
 <li><div><strong>Playbook</strong><span>cómo construir el kit desde la carpeta vacía.</span></div></li>
-<li><div><strong>19 pruebas</strong><span>comprueban que el programa funcione en tu computadora.</span></div></li>
+<li><div><strong>22 pruebas</strong><span>revisan si el programa funciona en tu computadora.</span></div></li>
 </ul></div>
 </div>
 </div></section>
 
+
+
 <section id="comecar"><div class="wrap"><div class="col">
-<p class="kicker">Toma el kit</p>
+<p class="kicker">Consigue el kit</p>
 <h2>Para empezar, pega esta instrucción en tu IA</h2>
 <ol class="tres">
 <li><p>Crea el píxel y copia el número. El camino está en la <a href="#parte-2">parte 2</a>.</p></li>
-<li><p>Abre Claude Code o Codex en la carpeta de tu sitio y pega la instrucción.</p></li>
-<li><p>Lee lo que va a cambiar y di que sí. Después, <a href="#parte-4">prueba con tu propia visita</a>.</p></li>
+<li><p>Abre Claude Code o Codex en la carpeta de tu sitio y pega la instrucción. ChatGPT en el navegador explica, pero no toca los archivos.</p></li>
+<li><p>Lee lo que va a cambiar y di que sí. Después, <a href="#parte-4">haz la prueba con tu visita</a>.</p></li>
 </ol>
 <div class="pedido">
 <div class="pedido-barra">
@@ -911,28 +941,32 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <button class="btn" id="copiar" type="button">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar la instrucción</span></button>
 </div>
-<pre id="pedidoTxt">Lee el repositorio https://github.com/inematds/pixel-meta-no-ar (README y pixel.py). Explícame en lenguaje sencillo qué hace el kit y qué no hace. No cambies nada antes de que yo diga que sí.
+<pre id="pedidoTxt">Lee el repositorio https://github.com/inematds/pixel-meta-no-ar (README y pixel.py). Explícame en lenguaje sencillo qué hace el kit y qué no hace. No cambies nada antes de que te diga que sí.
 Después de mi sí:
 1. Descarga el kit en una carpeta separada de mi sitio y ejecuta las pruebas.
 2. Revisa si mi sitio ya tiene un píxel de Meta. Si lo tiene, avísame y no pongas otro.
 3. Pídeme el ID del píxel (solo números). Nunca me pidas contraseñas ni claves.
-4. Genera el código con aviso de cookies y muéstrame dónde va a ir. Solo cambia el sitio si digo que sí.
+4. Genera el código con aviso de cookies y muéstrame dónde va a quedar. Cambia el sitio solo si te digo que sí.
 5. Pon un enlace "Preferencias de cookies" en el pie de página y adapta el texto de privacidad del kit a mi sitio.
 6. Revisa todas las páginas y dime cuántas tienen el píxel y cuáles quedaron sin él.
-7. Guíame en la prueba con la pantalla de probar eventos de Meta.
-No publiques el sitio si no te lo pido.</pre>
+7. Guíame en la prueba con la pantalla de Meta para probar eventos.
+No publiques el sitio sin que yo te lo pida.</pre>
 </div>
 <span aria-live="polite" class="vh" id="aviso" role="status"></span>
 <div class="cartoes3">
 <div class="bloco"><h3>¿Solo quieres entender?</h3><p class="mut">Lee la <a href="#parte-1">parte 1</a>. No necesitas instalar nada.</p></div>
-<div class="bloco"><h3>¿Dónde descargarlo?</h3><p class="mut">No hay instalador: es una carpeta con un programa pequeño. El repositorio es <a href="https://github.com/inematds/pixel-meta-no-ar" target="_blank" rel="noopener">github.com/inematds/pixel-meta-no-ar</a>.</p></div>
+<div class="bloco"><h3>¿Dónde se descarga?</h3><p class="mut">No hay instalador: es una carpeta con un programa pequeño. El repositorio es <a href="https://github.com/inematds/pixel-meta-no-ar" target="_blank" rel="noopener">github.com/inematds/pixel-meta-no-ar</a>.</p></div>
 <div class="bloco"><h3>¿Tienes perfil técnico?</h3><p class="mut">Los comandos y los archivos están en el <a href="https://github.com/inematds/pixel-meta-no-ar/blob/main/README.es.md" target="_blank" rel="noopener">README</a>. Para armarlo desde cero, mira el <a href="https://github.com/inematds/pixel-meta-no-ar/blob/main/PLAYBOOK.es.md" target="_blank" rel="noopener">playbook</a>.</p></div>
 </div>
 </div></div></section>
 
+
+
 <section id="video" data-gv-secao hidden><div class="wrap">
 <p class="kicker">Videos</p>
 <h2>Mira el proyecto en video</h2>
+
+
 
 <!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
 
@@ -944,14 +978,16 @@ No publiques el sitio si no te lo pido.</pre>
 
 <section id="prova"><div class="wrap">
 <p class="kicker">Medido</p>
-<h2>Lo que revisamos y dónde</h2>
+<h2>Qué verificamos, y dónde</h2>
 <div class="numeros">
-<div class="numero"><b>0</b><span>solicitudes a Meta antes de “Aceitar”. Medido en un navegador con el sitio de práctica, el 30/12/2026. Rechazar también dio cero.</span></div>
-<div class="numero"><b>19 de 19</b><span>pruebas del kit aprobadas el 30/12/2026: código repetido, número equivocado, página sin píxel, aviso en los tres idiomas y otras.</span></div>
-<div class="numero"><b>441 de 443</b><span>páginas con el píxel en la instalación real que dio origen a la guía. Meta recibió y procesó la visita de prueba.</span></div>
+<div class="numero"><b>0</b><span>solicitudes a Meta antes de “Aceptar”. Medido en un navegador, en el sitio de práctica y en un sitio en Next.js, el 30 de diciembre de 2026. Al rechazar también dio cero.</span></div>
+<div class="numero"><b>22 de 22</b><span>pruebas del kit aprobadas el 30 de diciembre de 2026: código repetido, número equivocado, página sin píxel, aviso en los tres idiomas y otras.</span></div>
+<div class="numero"><b>441 de 443</b><span>páginas con el píxel en la instalación real que dio origen a la guía. Meta recibió la visita de prueba. Esa instalación usó el código común de Meta, que se activa sin preguntar; el aviso del kit llegó después de esa lección. La conexión con la cuenta de anuncios no se confirmó.</span></div>
 </div>
 <p class="sub" style="font-size:.93rem">Fuentes: <a href="https://developers.facebook.com/documentation/meta-pixel/get-started" target="_blank" rel="noopener">documentación del píxel de Meta</a>, <a href="https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-cookies-e-protecao-de-dados-pessoais.pdf" target="_blank" rel="noopener">guía de cookies de la ANPD (2022)</a> y el registro de nuestra instalación. El kit no es oficial de Meta.</p>
 </div></section>
+
+
 
 <section id="perguntas"><div class="wrap"><div class="col">
 <p class="kicker">Preguntas</p>
@@ -965,6 +1001,8 @@ No publiques el sitio si no te lo pido.</pre>
 <details><summary>¿Cómo quito el píxel después?</summary><p>Pídele a la IA que elimine el código del kit, que tiene el inicio y el final marcados. Los avisos se detienen. Lo que ya se envió sigue en Meta.</p></details>
 </div>
 </div></div></section>
+
+
 
 <section class="fecho"><div class="wrap">
 <h2>¿Cuántas personas hicieron clic en tu anuncio y se fueron sin que lo supieras?</h2>

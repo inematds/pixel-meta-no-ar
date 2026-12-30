@@ -11,15 +11,15 @@ pixel-meta-no-ar/
 │   ├── pixel-com-aviso.html      the code with a cookie notice
 │   ├── privacidade.md            the text for the privacy page
 │   └── PixelMeta.tsx             the call for Next.js
-├── exemplo/site/                 four practice pages, three with errors
-├── testes/teste_pixel.py         19 tests
-└── FICHA.md                      the check that you do yourself
+├── exemplo/site/                 five practice pages, three with errors
+├── testes/teste_pixel.py         22 tests
+└── FICHA.md                      the checklist you go through yourself
 ```
 
 ```
 visit → is there a saved choice?
             ├─ no        → shows the notice, nothing goes to Meta
-            ├─ rejected  → nothing is loaded
+            ├─ declined  → nothing is loaded
             └─ accepted  → downloads fbevents.js → autoConfig → init → PageView
 ```
 
@@ -32,17 +32,17 @@ mkdir -p modelos exemplo/site testes
 
 Ask the AI:
 
-> Let's create a kit in Python 3.9+, using only the standard library. Rules: never write a real pixel ID in a project file, use FB_PIXEL_ID instead; never show the whole ID on the screen; do not ask for a password or a key.
+> Let's create a kit in Python 3.9+, using only the standard library. Rules: never write a real pixel ID in a project file, use FB_PIXEL_ID instead; never show the whole ID on screen; do not ask for a password or key.
 
 ## Step 2. The code with a notice
 
-> Create modelos/pixel-com-aviso.html. It is a script block with the Meta pixel base code inside a function that only runs after the person clicks Accept. Before that, no request goes to Meta. The notice has Reject, Accept and Manage, with Reject and Accept the same size. The choice is stored in localStorage. Expose pixelMeta.abrir() to reopen the notice and pixelMeta.evento(nome, dados), which only sends if the person has accepted. When the person rejects after accepting, call fbq('consent','revoke') and delete _fbp and _fbc. Do not use the noscript image.
+> Create modelos/pixel-com-aviso.html. It is a script block with Meta's pixel base code inside a function that only runs after the person clicks Accept. Before that, no request goes to Meta. The notice has Decline, Accept and Manage, with Decline and Accept the same size. The choice is stored in localStorage. Expose pixelMeta.abrir() to reopen the notice and pixelMeta.evento(nome, dados), which only sends if the person accepted. When someone declines after accepting, call fbq('consent','revoke') and delete _fbp and _fbc. Do not use the noscript image.
 
 **Proof:** open the page with the browser's Network tab open and filter by `facebook`. The list stays empty until you click Accept.
 
 ## Step 3. The generator
 
-> Create the command `pixel.py gerar --id`. It validates the ID (numbers only, 14 to 17), replaces FB_PIXEL_ID in the template, accepts --idioma pt, en or es, and saves to pixel-pronto/. Do not overwrite anything without --trocar.
+> Create the command `pixel.py gerar --id`. It validates the ID (numbers only, 14 to 17 digits), replaces FB_PIXEL_ID in the template, accepts --idioma pt, en or es, and saves to pixel-pronto/. Do not overwrite anything without --trocar.
 
 ```bash
 python3 pixel.py gerar --id FB_PIXEL_ID
@@ -52,31 +52,31 @@ python3 pixel.py gerar --id FB_PIXEL_ID
 
 ## Step 4. The checker
 
-> Create the command `pixel.py conferir`, which accepts a web address or a folder. For each page, say: does it have the main code? Is the ID valid and does it appear once? Does PageView appear once? Does the pixel wait for consent? Is there a noscript image? Is autoConfig turned off? Is there personal data in init? For a folder, count how many pages have the pixel and list the ones that don't. Ignore code inside comments.
+> Create the command `pixel.py conferir`, which accepts a web address or a folder. For each page, say: does it have the main code? Is the ID valid and does it appear once? Does PageView appear once? Does the pixel wait for consent? Is there a noscript image? Is autoConfig turned off? Is there personal data in init? For a folder, count how many pages have the pixel and list the ones that don't. Ignore code inside comments. If the page calls pixel-meta.js, open that file and check what is in it, without leaving the site folder.
 
 ## Step 5. The practice site
 
-> Create four pages for a made-up bakery in exemplo/site: one that is correct, one with the code pasted twice, one without the pixel and one with the example ID. Use a number that belongs to nobody, such as 000000000000001.
+> Create five pages for a made-up bakery in exemplo/site: the home page and the privacy page done correctly, one with the code pasted twice, one without a pixel and one with the example ID. Use a number that belongs to no one, such as 000000000000001.
 
 ```bash
 python3 pixel.py conferir exemplo/site
 ```
 
-**Proof:** you see `3 de 4 páginas têm o pixel.` (3 of 4 pages have the pixel.)
+**Proof:** `4 de 5 páginas têm o pixel.` (4 of 5 pages have the pixel.) appears.
 
 ## Step 6. The tests
 
-> Write the tests with unittest. Every case that says right or wrong goes through three inputs: a right one, a wrong one and the right one written in a different way.
+> Write the tests with unittest. Every case that says right or wrong is tried with three inputs: a correct one, a wrong one and the correct one written another way.
 
 ```bash
 python3 -m unittest discover -s testes -p 'teste_*.py'
 ```
 
-**Proof:** `Ran 19 tests` and `OK`.
+**Proof:** `Ran 22 tests` and `OK`.
 
 ## Step 7. On your site
 
-1. Create the pixel on Meta and copy the ID.
+1. Create the pixel in Meta and copy the ID.
 2. `python3 pixel.py gerar --id SEU_ID`
 3. Put the code in the shared template of your pages.
 4. `python3 pixel.py conferir pasta-do-site`
