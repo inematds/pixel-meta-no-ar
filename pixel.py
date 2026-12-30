@@ -23,6 +23,7 @@ AQUI = Path(__file__).resolve().parent
 VAGO = "FB_PIXEL_ID"
 MARCA = 'id="pixel-meta-no-ar"'
 MAX_BYTES = 5_000_000
+CHAMADA = re.compile(r"""(?:src|href)\\*["']?\s*[:=]\s*\\*["']?([^"'\\\s>]*pixel-meta\.js)""", re.I)
 AVISO_FALTA = ("  Antes de colar o código, abra Testar eventos: o pixel pode ser carregado por outro arquivo ou pela plataforma, "
                "e colar de novo contaria a visita em dobro.")
 
@@ -37,9 +38,12 @@ TEXTOS = {
            "necessarios": "Necessary for the site to work", "publicidade": "Advertising (Meta)"},
     "es": {"titulo": "Cookies de publicidad", "texto": "Si aceptas, el píxel de Meta (Facebook e Instagram) registra tu "
            "visita para medir y mostrar anuncios. Sin él, el sitio funciona igual.", "politica": "Política de privacidad",
-           "recusar": "Rechazar", "aceitar": "Aceptar", "gerenciar": "Gestionar", "salvar": "Guardar elección",
+           "recusar": "Rechazar", "aceitar": "Aceptar", "gerenciar": "Administrar", "salvar": "Guardar elección",
            "necessarios": "Necesarias para que el sitio funcione", "publicidade": "Publicidad (Meta)"},
 }
+
+
+PRIVACIDADE = {"pt": "privacidade.md", "en": "privacidade.en.md", "es": "privacidade.es.md"}
 
 
 def esconde(pid):
@@ -71,7 +75,7 @@ def gerar(a):
         nome = "pixel-meta.js"
         codigo = re.search(r"<script[^>]*>\n(.*?)</script>", codigo, re.S).group(1)
         codigo = '/* id="pixel-meta-no-ar" */\n' + codigo
-    alvos = {nome: codigo, "privacidade.md": (AQUI / "modelos/privacidade.md").read_text(encoding="utf-8")}
+    alvos = {nome: codigo, "privacidade.md": (AQUI / "modelos" / PRIVACIDADE[a.idioma]).read_text(encoding="utf-8")}
     ja = [n for n in alvos if (saida / n).exists()]
     if ja and not a.trocar:
         print(f"Já existe em {saida}: {', '.join(ja)}. Nada foi mudado. Para trocar, repita com --trocar.")
@@ -85,6 +89,7 @@ def gerar(a):
     else:
         print(f"  {saida / nome}  → cole antes de </head>, em todas as páginas")
     print(f"  {saida / 'privacidade.md'}  → texto para ajustar na sua página de privacidade")
+    print(f"O aviso aponta para {a.privacidade}: essa página precisa existir no seu site (mude com --privacidade).")
     print("Falta: um link no rodapé que chame pixelMeta.abrir(), para a pessoa mudar de ideia.")
     return 0
 
@@ -103,7 +108,7 @@ def analisa(pagina, abre=None):
     """Lista de (nível, frase) sobre UMA página, e se ela tem o pixel. Lê o texto da página; não executa nada.
 
     abre(caminho) devolve o texto do pixel-meta.js do kit, ou None. Next.js e parecidos chamam o arquivo por dentro
-    do programa, sem <script src> visível, então basta o nome dele aparecer na página."""
+    do programa ("src":"/pixel-meta.js"), sem <script src> visível. Só o nome solto no texto não conta."""
     kit = MARCA in pagina
     t = tira_comentario(pagina)
     sem_nos = re.sub(r"<noscript.*?</noscript>", "", t, flags=re.S | re.I)
@@ -114,9 +119,9 @@ def analisa(pagina, abre=None):
     if kit:
         ids += re.findall(r"var ID = '([^']*)'", sem_nos)
     nos = re.findall(r"facebook\.com/tr/?\?(?:[^\"'>]*?(?:&amp;|&))?id=([^&\"'>\s]*)", t)
-    arq = re.search(r"[\w./:-]*pixel-meta\.js", tira_comentario(pagina))
+    arq = CHAMADA.search(tira_comentario(pagina))
     if arq and not kit:
-        codigo = abre(arq.group(0)) if abre else None
+        codigo = abre(arq.group(1)) if abre else None
         if codigo and MARCA in codigo:
             outros, tem = analisa(sem_arquivo(pagina)) if (base or ids) else ([], False)
             itens = [("OK", "A página chama o arquivo pixel-meta.js do kit.")] + analisa(codigo)[0]
@@ -124,8 +129,8 @@ def analisa(pagina, abre=None):
                 itens.append(("Atenção", "Além do arquivo do kit, há outro pixel escrito na página: a visita pode contar em dobro."))
             return itens, True
         if not base and not ids:
-            return [("OK", "A página chama o arquivo pixel-meta.js do kit."),
-                    ("Atenção", "Não consegui abrir esse arquivo. Confira o ID e o aviso em Testar eventos.")], True
+            return [("Falta", "A página chama o pixel-meta.js, mas não achei o código do kit nesse arquivo. Confira se ele foi "
+                              "publicado junto com o site.")], False
     if not base and not ids:
         if nos:
             return [("Atenção", "Só a imagem de reserva do pixel está na página; falta o código principal.")], True
@@ -194,8 +199,10 @@ def do_disco(raiz, pagina, caminho):
     try:
         alvo = alvo.resolve()
         alvo.relative_to(base.resolve())        # nunca lê fora da pasta do site
+        if not alvo.is_file() and raiz.is_dir():    # site publicado num subendereço: /loja/pixel-meta.js
+            alvo = next(raiz.resolve().rglob("pixel-meta.js"))
         return alvo.read_text(encoding="utf-8", errors="replace")
-    except (OSError, ValueError):
+    except (OSError, ValueError, StopIteration):
         return None
 
 

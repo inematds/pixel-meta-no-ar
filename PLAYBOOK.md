@@ -9,10 +9,10 @@ pixel-meta-no-ar/
 ├── pixel.py                      gera o código e confere o site
 ├── modelos/
 │   ├── pixel-com-aviso.html      o código com aviso de cookies
-│   ├── privacidade.md            o texto para a página de privacidade
+│   ├── privacidade.md            o texto para a página de privacidade (e .en, .es)
 │   └── PixelMeta.tsx             a chamada para Next.js
 ├── exemplo/site/                 cinco páginas de treino, três com erro
-├── testes/teste_pixel.py         22 testes
+├── testes/teste_pixel.py         24 testes
 └── FICHA.md                      a conferência feita por você
 ```
 
@@ -52,7 +52,7 @@ python3 pixel.py gerar --id FB_PIXEL_ID
 
 ## Passo 4. O conferente
 
-> Crie o comando `pixel.py conferir`, que aceita um endereço ou uma pasta. Para cada página, diga: tem o código principal? O ID é válido e aparece uma vez? PageView aparece uma vez? O pixel espera o consentimento? Há imagem noscript? autoConfig está desligado? Há dados da pessoa no init? Na pasta, conte quantas páginas têm o pixel e liste as que não têm. Ignore código dentro de comentário. Se a página chama o pixel-meta.js, abra esse arquivo e confira o que está nele, sem sair da pasta do site.
+> Crie o comando `pixel.py conferir`, que aceita um endereço ou uma pasta. Para cada página, diga: tem o código principal? O ID é válido e aparece uma vez? PageView aparece uma vez? O pixel espera o consentimento? Há imagem noscript? autoConfig está desligado? Há dados da pessoa no init? Na pasta, conte quantas páginas têm o pixel e liste as que não têm. Ignore código dentro de comentário. Se a página chama o pixel-meta.js, abra esse arquivo e confira o que está nele, sem sair da pasta do site. O nome solto no texto não conta, e arquivo que falta é erro.
 
 ## Passo 5. O site de treino
 
@@ -72,12 +72,12 @@ python3 pixel.py conferir exemplo/site
 python3 -m unittest discover -s testes -p 'teste_*.py'
 ```
 
-**Prova:** `Ran 22 tests` e `OK`.
+**Prova:** `Ran 24 tests` e `OK`.
 
 ## Passo 7. No seu site
 
 1. Crie o pixel na Meta e copie o ID.
-2. `python3 pixel.py gerar --id SEU_ID`
+2. Crie a página de privacidade e rode `python3 pixel.py gerar --id SEU_ID --idioma pt --privacidade /privacidade/`
 3. Ponha o código no molde comum das páginas.
 4. `python3 pixel.py conferir pasta-do-site`
 5. Publique e teste com a [ficha](FICHA.md).

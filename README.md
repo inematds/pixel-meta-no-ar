@@ -20,8 +20,8 @@ Depois do meu sim:
 1. Baixe o kit numa pasta separada do meu site e rode os testes.
 2. Confira se o meu site já tem um pixel da Meta. Se tiver, me avise e não coloque outro.
 3. Me peça o ID do pixel (só números). Nunca me peça senha nem chave.
-4. Gere o código com aviso de cookies e me mostre onde ele vai entrar. Só mude o site com o meu sim.
-5. Coloque um link "Preferências de cookies" no rodapé e ajuste o texto de privacidade do kit para o meu site.
+4. Gere o código com aviso de cookies em português, apontando para a minha página de privacidade (se não existir, crie com o texto do kit). Me mostre onde vai entrar e só mude o site com o meu sim.
+5. Coloque um link "Preferências de cookies" no rodapé, em todas as páginas.
 6. Confira todas as páginas e me diga quantas têm o pixel e quais ficaram sem.
 7. Me guie no teste com a tela Testar eventos da Meta.
 Não publique o site sem eu pedir.
@@ -44,12 +44,12 @@ Este kit serve para você pôr o pixel da Meta no site do jeito certo e saber qu
 
 **E o que vem junto:**
 
-- **[Texto de privacidade](modelos/privacidade.md)**: um modelo para ajustar.
+- **[Texto de privacidade](modelos/privacidade.md)**: um modelo para ajustar, em português, inglês e espanhol.
 - **[Peça para Next.js](modelos/PixelMeta.tsx)**: chama o arquivo gerado no layout principal.
 - **[Ficha de conferência](FICHA.md)**: o que marcar, da criação ao teste.
 - **[Site de treino](exemplo/site/)**: uma padaria de mentira com três erros de propósito.
 - **[Playbook](PLAYBOOK.md)**: como construir o kit desde a pasta vazia.
-- **[22 testes](testes/)**: conferem se o programa funciona no seu computador.
+- **[24 testes](testes/)**: conferem se o programa funciona no seu computador.
 
 ---
 
@@ -69,14 +69,15 @@ O último comando mostra `4 de 5 páginas têm o pixel.` e os erros plantados no
 ### Gerar o código
 
 ```bash
-python3 pixel.py gerar --id SEU_ID --privacidade /privacidade/
+python3 pixel.py gerar --id SEU_ID --idioma pt --privacidade /privacidade/
 ```
 
-Cria a pasta `pixel-pronto/` com `pixel-meta.html` (cole antes de `</head>`, em todas as páginas) e `privacidade.md`.
+Cria a pasta `pixel-pronto/` com `pixel-meta.html` (cole antes de `</head>`, em todas as páginas) e `privacidade.md`, no mesmo idioma do aviso. O aviso aponta para o endereço de `--privacidade`: essa página precisa existir no seu site.
 
 | Opção | O que faz |
 |---|---|
 | `--idioma pt`, `en` ou `es` | idioma do aviso de cookies |
+| `--privacidade /endereco/` | página de privacidade do seu site, para onde o aviso aponta |
 | `--formato js` | gera `pixel-meta.js`, para chamar por arquivo (Next.js e parecidos) |
 | `--saida pasta` | outra pasta de saída |
 | `--trocar` | substitui o que já foi gerado; sem ela, nada é sobrescrito |
@@ -89,8 +90,9 @@ No rodapé do site, ponha um botão para a pessoa mudar de ideia:
 
 ### Next.js
 
-1. `python3 pixel.py gerar --id SEU_ID --formato js` e copie só o `pixel-meta.js` para a pasta `public/`.
-2. Copie `modelos/PixelMeta.tsx` para `components/` e ponha `<PixelMeta />` no layout principal, dentro do `<body>`.
+1. Crie a página de privacidade, se ainda não existir, com o texto do kit ajustado. Anote o endereço dela.
+2. `python3 pixel.py gerar --id SEU_ID --idioma pt --formato js --privacidade /privacidade/` e copie só o `pixel-meta.js` para a pasta `public/`.
+3. Copie `modelos/PixelMeta.tsx` para `components/` e ponha `<PixelMeta />` no layout principal, dentro do `<body>`.
 
 Conferido num site Next.js exportado, em 30/12/2026: aviso na primeira visita, nada pedido à Meta antes do sim e 5 de 5 páginas reconhecidas.
 
@@ -145,9 +147,9 @@ fbq('track', 'PageView');
 | # | Passo | Comando ou lugar | Quem |
 |---|---|---|---|
 | 1 | Criar o conjunto de dados do tipo Web e copiar o ID | Gerenciador de Eventos da Meta | 🧠 você |
-| 2 | Ligar o conjunto de dados à conta de anúncios, que precisa estar no portfólio | Configurações do negócio → Contas → Contas de anúncios | 🧠 você |
+| 2 | Ligar o conjunto de dados à conta de anúncios. Ela precisa estar no portfólio ou, se for da agência, usar o conjunto de dados como parceira | Configurações do negócio → Contas → Contas de anúncios | 🧠 você |
 | 3 | Ver se o site já tem pixel | `python3 pixel.py conferir https://seusite.com` | ⚙️ programa |
-| 4 | Gerar o código e o texto de privacidade | `python3 pixel.py gerar --id SEU_ID` | ⚙️ programa |
+| 4 | Gerar o código e o texto de privacidade | `python3 pixel.py gerar --id SEU_ID --idioma pt --privacidade /privacidade/` | ⚙️ programa |
 | 5 | Pôr no site, com o link no rodapé | Claude Code ou Codex, com o seu sim | 🧠 você + IA |
 | 6 | Conferir todas as páginas | `python3 pixel.py conferir pasta-do-site` | ⚙️ programa |
 | 7 | Publicar o site | do jeito que você já usa | 🧠 você |

@@ -663,7 +663,8 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <div class="ops"><button type="button" data-q="ok|Certo. Foi o que travou a nossa instalação. Se a conta for de outra empresa, o caminho é o acesso de parceiro.">Se a conta está no portfólio dele</button><button type="button" data-q="O código ainda nem entrou na história. O problema é dentro da Meta.">Se o código está no site</button><button type="button" data-q="Anúncio aprovado não muda o que aparece para conectar.">Se o anúncio foi aprovado</button></div>
 <p class="dito" aria-live="polite"></p></div>
 <div class="fundo"><h4>Mais fundo</h4>
-<details><summary>A conta de anúncios não aparece. O que eu clico?</summary><p>Nas configurações do negócio, abra Contas, depois Contas de anúncios. Se a sua não está na lista, ela está fora do portfólio. O botão Adicionar oferece trazer uma conta que já é sua ou pedir acesso à de outra pessoa. Para trazer, você precisa ter controle total do portfólio e ser administrador da conta. Leia a tela antes de confirmar: essa mudança pode não ter volta. Se a conta é da agência, peça a ela para usar o seu pixel como parceira, sem mudar o dono. Os nomes podem variar, e nós não chegamos a concluir essa etapa na nossa instalação.</p></details>
+<details><summary>A conta de anúncios não aparece. O que eu clico?</summary><p>Nas configurações do negócio, abra Contas, depois Contas de anúncios. Se a sua não está na lista, ela está fora do portfólio. O botão Adicionar oferece trazer uma conta que já é sua ou pedir acesso à de outra pessoa. Para trazer, você precisa ter controle total do portfólio e ser administrador da conta. O seu acesso ao portfólio aparece em Usuários, Pessoas, no seu nome; o da conta, no Gerenciador de Anúncios, nas configurações da conta. Leia a tela antes de confirmar: essa mudança pode não ter volta. Os nomes podem variar, e nós não chegamos a concluir essa etapa na nossa instalação.</p></details>
+<details><summary>A conta de anúncios é da agência. E agora?</summary><p>Não mude o dono: dê acesso de parceiro. Peça à agência o número do portfólio dela. Nas configurações do seu negócio, abra Fontes de dados, depois Conjuntos de dados, escolha o seu e procure a opção de atribuir parceiro. Cole o número e permita o uso em anúncios. Depois a agência liga o conjunto de dados à conta de anúncios, do lado dela. Não testamos esse caminho; se a tela for outra, use a busca da ajuda da Meta.</p></details>
 <details><summary>Pixel e conjunto de dados são a mesma coisa?</summary><p>Para quem começa, sim. O conjunto de dados é a caixa que recebe avisos do site, do aplicativo e da loja. O pixel é o jeito de o site mandar os avisos dele para essa caixa.</p></details>
 <details><summary>Preciso de um pixel para cada site?</summary><p>Um por negócio costuma bastar, e assim a Meta aprende com tudo junto. Separe quando forem negócios diferentes ou quando você for vender um deles.</p></details>
 <details><summary>Quem deve ser o dono do pixel?</summary><p>Você, não a agência. Crie no seu portfólio e dê acesso a quem for ajudar. Se a agência sair, o histórico continua com você.</p></details>
@@ -682,7 +683,7 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <h4>Como é o seu site? Veja onde o código vai</h4>
 <div class="ops" data-grupo role="group" aria-label="Tipo de site"><button type="button" data-ver="pronto">Loja ou site pronto</button><button type="button" data-ver="html">Páginas próprias</button><button type="button" data-ver="prog">Site montado por programa</button></div>
 <div aria-live="polite">
-<div class="cx" data-caso="pronto"><h5>Procure o campo do pixel nas configurações</h5><p>Muitas plataformas pedem só o número. Use o campo <b>ou</b> o código do kit, nunca os dois. Com o campo, teste o aviso de cookies da plataforma: recuse e veja se nada chega em Testar eventos.</p></div>
+<div class="cx" data-caso="pronto"><h5>Procure o campo do pixel nas configurações</h5><p>Muitas plataformas pedem só o número. Use o campo <b>ou</b> o código do kit, nunca os dois. Com o campo, teste o aviso da plataforma: quem aceita aparece em Testar eventos; quem recusa, não.</p></div>
 <div class="cx" data-caso="html"><h5>No topo de cada arquivo</h5><p>A IA põe o código, e o kit conta quantas páginas ficaram sem.</p></div>
 <div class="cx" data-caso="prog"><h5>No molde que todas as páginas usam</h5><p>O código entra uma vez no molde e se repete em todas. Páginas soltas, fora do molde, ficam sem.</p></div>
 </div>
@@ -888,12 +889,12 @@ body{--cor:var(--amb-t);--corf:var(--fill)}
 <li><div><strong>Conferente do site</strong><span>olha uma página no ar ou a pasta inteira e diz o que está certo, o que falta e o que está repetido.</span></div></li>
 </ul></div>
 <div class="bloco"><h3>E o que vem junto</h3><ul class="lista sim">
-<li><div><strong>Texto de privacidade</strong><span>um modelo para ajustar, que explica o pixel aos seus visitantes.</span></div></li>
+<li><div><strong>Texto de privacidade</strong><span>um modelo para ajustar, em português, inglês e espanhol, que explica o pixel aos seus visitantes.</span></div></li>
 <li><div><strong>Peça para site em Next.js</strong><span>para quem tem o site montado com esse programa.</span></div></li>
 <li><div><strong>Ficha de conferência</strong><span>a lista do que marcar, da criação ao teste.</span></div></li>
 <li><div><strong>Site de treino</strong><span>uma padaria de mentira com três erros para você achar.</span></div></li>
 <li><div><strong>Playbook</strong><span>como construir o kit desde a pasta vazia.</span></div></li>
-<li><div><strong>22 testes</strong><span>conferem se o programa funciona no seu computador.</span></div></li>
+<li><div><strong>24 testes</strong><span>conferem se o programa funciona no seu computador.</span></div></li>
 </ul></div>
 </div>
 </div></section>
@@ -917,8 +918,8 @@ Depois do meu sim:
 1. Baixe o kit numa pasta separada do meu site e rode os testes.
 2. Confira se o meu site já tem um pixel da Meta. Se tiver, me avise e não coloque outro.
 3. Me peça o ID do pixel (só números). Nunca me peça senha nem chave.
-4. Gere o código com aviso de cookies e me mostre onde ele vai entrar. Só mude o site com o meu sim.
-5. Coloque um link "Preferências de cookies" no rodapé e ajuste o texto de privacidade do kit para o meu site.
+4. Gere o código com aviso de cookies em português, apontando para a minha página de privacidade (se não existir, crie com o texto do kit). Me mostre onde vai entrar e só mude o site com o meu sim.
+5. Coloque um link "Preferências de cookies" no rodapé, em todas as páginas.
 6. Confira todas as páginas e me diga quantas têm o pixel e quais ficaram sem.
 7. Me guie no teste com a tela Testar eventos da Meta.
 Não publique o site sem eu pedir.</pre>
@@ -943,7 +944,7 @@ Não publique o site sem eu pedir.</pre>
 <h2>O que nós conferimos, e onde</h2>
 <div class="numeros">
 <div class="numero"><b>0</b><span>pedidos à Meta antes do “Aceitar”. Medido num navegador, no site de treino e num site em Next.js, em 30/12/2026. Recusar também deu zero.</span></div>
-<div class="numero"><b>22 de 22</b><span>testes do kit passando em 30/12/2026: código repetido, número errado, página sem pixel, aviso nos três idiomas e outros.</span></div>
+<div class="numero"><b>24 de 24</b><span>testes do kit passando em 30/12/2026: código repetido, número errado, página sem pixel, aviso nos três idiomas e outros.</span></div>
 <div class="numero"><b>441 de 443</b><span>páginas com o pixel na instalação real que deu origem ao guia. A Meta recebeu a visita de teste. Essa instalação usou o código comum da Meta, que liga sem perguntar; o aviso do kit veio depois dessa lição. A ligação com a conta de anúncios não foi confirmada.</span></div>
 </div>
 <p class="sub" style="font-size:.93rem">Fontes: <a href="https://developers.facebook.com/documentation/meta-pixel/get-started" target="_blank" rel="noopener">documentação do pixel da Meta</a>, <a href="https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-cookies-e-protecao-de-dados-pessoais.pdf" target="_blank" rel="noopener">guia de cookies da ANPD (2022)</a> e o registro da nossa instalação. O kit não é oficial da Meta.</p>

@@ -38,6 +38,8 @@ class Gerar(unittest.TestCase):
                 self.assertNotIn(pixel.VAGO, h)
                 self.assertNotIn("__", h)
                 self.assertEqual(set(niveis(h)), {"OK"})
+                priv = (Path(d) / "privacidade.md").read_text()
+                self.assertIn({"pt": "Sua escolha", "en": "Your choice", "es": "Tu elección"}[lang], priv)
 
     def test_formato_js_sem_tag(self):
         with tempfile.TemporaryDirectory() as d:
@@ -126,11 +128,11 @@ class Conferir(unittest.TestCase):
             for n in ("index.html", "b/index.html"):
                 (Path(d) / n).write_text(pag)
             c, s = roda("conferir", d)
-            self.assertEqual(c, 0)
-            self.assertIn("2 de 2 páginas", s)
-            self.assertIn("Não consegui abrir esse arquivo", s)
+            self.assertEqual(c, 1)                      # chama, mas o arquivo não foi publicado
+            self.assertIn("0 de 2 páginas", s)
             roda("gerar", "--id", ID, "--formato", "js", "--saida", d)
             c, s = roda("conferir", d)
+            self.assertIn("2 de 2 páginas", s)
             self.assertIn("Nenhum problema", s)
             (Path(d) / "index.html").write_text(pag + CERTO)
             self.assertIn("há outro pixel escrito", roda("conferir", d)[1])
@@ -141,7 +143,17 @@ class Conferir(unittest.TestCase):
             site.mkdir()
             (Path(d) / "pixel-meta.js").write_text(pixel.MARCA)
             (site / "i.html").write_text('<script src="../pixel-meta.js"></script>')
-            self.assertIn("Não consegui abrir", roda("conferir", site)[1])
+            self.assertIn("0 de 1 páginas", roda("conferir", site)[1])
+
+    def test_nome_do_arquivo_solto_no_texto_nao_conta(self):
+        for t in ("<p>O pixel-meta.js ainda não foi instalado.</p>", "<!-- <script src='/pixel-meta.js'></script> -->"):
+            self.assertEqual(pixel.analisa(t, lambda c: pixel.MARCA), ([("Falta", "Não achei o pixel nesta página.")], False))
+
+    def test_site_num_subendereco(self):
+        with tempfile.TemporaryDirectory() as d:
+            roda("gerar", "--id", ID, "--formato", "js", "--saida", d)
+            (Path(d) / "i.html").write_text('<script src="/loja/pixel-meta.js"></script>')
+            self.assertIn("1 de 1 páginas", roda("conferir", d)[1])
 
     def test_sem_pixel_manda_olhar_antes_de_colar(self):
         self.assertIn("Antes de colar", roda("conferir", RAIZ / "exemplo/site")[1])
