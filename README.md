@@ -47,9 +47,9 @@ Este kit serve para você pôr o pixel da Meta no site do jeito certo e saber qu
 - **[Texto de privacidade](modelos/privacidade.md)**: um modelo para ajustar, em português, inglês e espanhol.
 - **[Peça para Next.js](modelos/PixelMeta.tsx)**: chama o arquivo gerado no layout principal.
 - **[Ficha de conferência](FICHA.md)**: o que marcar, da criação ao teste.
-- **[Site de treino](exemplo/site/)**: uma padaria de mentira com três erros de propósito.
+- **[Site de treino](exemplo/site/)**: uma padaria de mentira com três erros de propósito, em português, inglês e espanhol.
 - **[Playbook](PLAYBOOK.md)**: como construir o kit desde a pasta vazia.
-- **[24 testes](testes/)**: conferem se o programa funciona no seu computador.
+- **[25 testes](testes/)**: conferem se o programa funciona no seu computador.
 
 ---
 
@@ -92,8 +92,8 @@ No rodapé do site, ponha um botão para a pessoa mudar de ideia:
 
 ### Next.js
 
-1. Crie a página de privacidade, se ainda não existir, com o texto do kit ajustado. Anote o endereço dela.
-2. `python3 pixel.py gerar --id SEU_ID --idioma pt --formato js --privacidade /privacidade/` e copie só o `pixel-meta.js` para a pasta `public/`. Troque `/privacidade/` pelo endereço que você anotou.
+1. Crie a página de privacidade, se ainda não existir, com o texto de [modelos/privacidade.md](modelos/privacidade.md) ajustado. Anote o endereço dela.
+2. `python3 pixel.py gerar --id SEU_ID --idioma pt --formato js --privacidade /privacidade/` e copie só o `pixel-meta.js` para a pasta `public/`. Antes, troque `SEU_ID` pelo número copiado do Gerenciador de Eventos e `/privacidade/` pelo endereço que você anotou.
 3. Copie `modelos/PixelMeta.tsx` para `components/` e ponha `<PixelMeta />` no layout principal, dentro do `<body>`.
 
 Conferido num site Next.js exportado, em 30/12/2026: aviso na primeira visita, nada pedido à Meta antes do sim e 5 de 5 páginas reconhecidas.
@@ -151,7 +151,7 @@ fbq('track', 'PageView');
 | 1 | Criar o conjunto de dados do tipo Web e copiar o ID | Gerenciador de Eventos da Meta | 🧠 você |
 | 2 | Ligar o conjunto de dados à conta de anúncios. Ela precisa estar no portfólio ou, se for da agência, usar o conjunto de dados como parceira | Configurações do negócio → Contas → Contas de anúncios | 🧠 você |
 | 3 | Ver se o site já tem pixel | `python3 pixel.py conferir https://seusite.com` | ⚙️ programa |
-| 4 | Gerar o código e o texto de privacidade | `python3 pixel.py gerar --id SEU_ID --idioma pt --privacidade /privacidade/` | ⚙️ programa |
+| 4 | Gerar o código e o texto de privacidade (troque `SEU_ID` pelo número do pixel) | `python3 pixel.py gerar --id SEU_ID --idioma pt --privacidade /privacidade/` | ⚙️ programa |
 | 5 | Pôr no site, com o link no rodapé | Claude Code ou Codex, com o seu sim | 🧠 você + IA |
 | 6 | Conferir todas as páginas | `python3 pixel.py conferir pasta-do-site` | ⚙️ programa |
 | 7 | Publicar o site | do jeito que você já usa | 🧠 você |

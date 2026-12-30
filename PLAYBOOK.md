@@ -11,8 +11,8 @@ pixel-meta-no-ar/
 │   ├── pixel-com-aviso.html      o código com aviso de cookies
 │   ├── privacidade.md            o texto para a página de privacidade (e .en, .es)
 │   └── PixelMeta.tsx             a chamada para Next.js
-├── exemplo/site/                 cinco páginas de treino, três com erro
-├── testes/teste_pixel.py         24 testes
+├── exemplo/site/                 cinco páginas de treino, três com erro (e site-en, site-es)
+├── testes/teste_pixel.py         25 testes
 └── FICHA.md                      a conferência feita por você
 ```
 
@@ -72,12 +72,12 @@ python3 pixel.py conferir exemplo/site
 python3 -m unittest discover -s testes -p 'teste_*.py'
 ```
 
-**Prova:** `Ran 24 tests` e `OK`.
+**Prova:** `Ran 25 tests` e `OK`.
 
 ## Passo 7. No seu site
 
 1. Crie o pixel na Meta e copie o ID.
-2. Crie a página de privacidade a partir de `modelos/privacidade.md`. Troque `SEU_ID` e `/privacidade/` pelos seus e rode `python3 pixel.py gerar --id SEU_ID --idioma pt --privacidade /privacidade/`
+2. Crie a página de privacidade a partir de `modelos/privacidade.md`. Troque `SEU_ID` pelo número copiado do Gerenciador de Eventos e `/privacidade/` pelo endereço da sua página, e rode `python3 pixel.py gerar --id SEU_ID --idioma pt --privacidade /privacidade/`
 3. Ponha o código no molde comum das páginas.
 4. `python3 pixel.py conferir pasta-do-site`
 5. Publique e teste com a [ficha](FICHA.md).

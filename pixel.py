@@ -130,7 +130,7 @@ def analisa(pagina, abre=None):
                                        "nesse subendereço, o pixel não carrega. Confira a página no ar em Testar eventos.")
             if tem:
                 itens.append(("Atenção", "Além do arquivo do kit, há outro pixel escrito na página: a visita pode contar em dobro."))
-            return itens, True
+            return itens, True if no_lugar else None        # None = não dá para afirmar
         if not base and not ids:
             return [("Falta", "A página chama o pixel-meta.js, mas não achei o código do kit nesse arquivo. Confira se ele foi "
                               "publicado junto com o site.")], False
@@ -248,18 +248,19 @@ def conferir(a):
     if not arqs:
         print("Não achei página .html nessa pasta. Se o site é montado por um programa, confira a pasta final dele.")
         return 2
-    com, sem, grupos, pior = 0, [], {}, 0
+    com, sem, duvida, grupos, pior = 0, [], [], {}, 0
     for f in arqs:
         itens, tem = analisa(f.read_text(encoding="utf-8", errors="replace"), lambda c, f=f: do_disco(p, f, c))
         nome = str(f.relative_to(p)) if p.is_dir() else f.name
-        com += tem
-        if not tem:
-            sem.append(nome)
-        pior = max(pior, saida_de(itens))
+        if tem:
+            com += 1
+        else:
+            (duvida if tem is None else sem).append(nome)
+        pior = max(pior, saida_de(itens), int(tem is None))
         for nivel, frase in itens:
-            if nivel != "OK" and (tem or nivel == "Atenção"):
+            if nivel != "OK" and (tem is not False or nivel == "Atenção"):
                 grupos.setdefault((nivel, frase), []).append(nome)
-    print(f"{com} de {len(arqs)} páginas têm o pixel.")
+    print(f"{com} de {len(arqs)} páginas têm o pixel." + (f" A confirmar: {len(duvida)}." if duvida else ""))
 
     def lista(n):
         return ", ".join(n[:5]) + (f" e mais {len(n) - 5}" if len(n) > 5 else "")

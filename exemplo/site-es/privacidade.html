@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Política de privacidad (ejemplo)</title>
+<!-- Pixel da Meta com aviso de cookies · kit pixel-meta-no-ar (inema.club) · início -->
+<script id="pixel-meta-no-ar">
+(function (w, d) {
+  if (w.pixelMeta) return;               // colado duas vezes na mesma página: só vale o primeiro
+  var ID = '000000000000001', CHAVE = 'pixel-meta-escolha', ligado = false;
+  var T = {"titulo": "Cookies de publicidad", "texto": "Si aceptas, el píxel de Meta (Facebook e Instagram) registra tu visita para medir y mostrar anuncios. Sin él, el sitio funciona igual.", "politica": "Política de privacidad", "recusar": "Rechazar", "aceitar": "Aceptar", "gerenciar": "Administrar", "salvar": "Guardar elección", "necessarios": "Necesarias para que el sitio funcione", "publicidade": "Publicidad (Meta)"};
+
+  function ler() { try { return w.localStorage.getItem(CHAVE); } catch (e) { return null; } }
+  function gravar(v) { try { w.localStorage.setItem(CHAVE, v); } catch (e) {} }
+
+  // Nada é pedido à Meta antes do "Aceitar": nem o programa do pixel é baixado.
+  function ligar() {
+    if (ligado) { w.fbq('consent', 'grant'); return; }
+    ligado = true;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(w,d,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    w.fbq('set', 'autoConfig', false, ID); // sem os cliques e metadados automáticos (documentado pela Meta)
+    w.fbq('init', ID);
+    w.fbq('track', 'PageView');
+  }
+  function desligar() {
+    if (ligado) w.fbq('consent', 'revoke');
+    var h = w.location.hostname.split('.'), i;
+    ['_fbp', '_fbc'].forEach(function (c) {
+      d.cookie = c + '=; Max-Age=0; path=/';
+      for (i = 0; i < h.length - 1; i++) d.cookie = c + '=; Max-Age=0; path=/; domain=.' + h.slice(i).join('.');
+    });
+  }
+  function escolher(sim) {
+    gravar(sim ? 'sim' : 'nao');
+    if (sim) ligar(); else desligar();
+    var a = d.getElementById('pm-aviso'); if (a) a.remove();
+  }
+  function abrir() {
+    if (d.getElementById('pm-aviso')) return;
+    var a = d.createElement('div');
+    a.id = 'pm-aviso'; a.setAttribute('role', 'region'); a.setAttribute('aria-label', T.titulo);
+    a.innerHTML = '<style>#pm-aviso{position:fixed;left:16px;right:16px;bottom:16px;z-index:2147483000;max-width:640px;' +
+      'margin:0 auto;padding:18px;border-radius:14px;background:#16161e;color:#e9e9ee;border:1px solid #3a3a46;' +
+      'font:16px/1.5 system-ui,sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.45)}#pm-aviso p{margin:0 0 12px}' +
+      '#pm-aviso a{color:#facc15}#pm-aviso .pm-b{display:flex;flex-wrap:wrap;gap:10px}#pm-aviso button{flex:1 1 130px;' +
+      'padding:11px 14px;border-radius:10px;border:1px solid #facc15;background:transparent;color:#fff;font:inherit;' +
+      'font-weight:600;cursor:pointer}#pm-aviso label{display:block;margin:0 0 10px}#pm-aviso [hidden]{display:none}</style>' +
+      '<p><b>' + T.titulo + '</b><br>' + T.texto + ' <a href="privacidade.html">' + T.politica + '</a></p>' +
+      '<div id="pm-mais" hidden><label><input type="checkbox" checked disabled> ' + T.necessarios + '</label>' +
+      '<label><input type="checkbox" id="pm-pub"> ' + T.publicidade + '</label></div>' +
+      '<div class="pm-b"><button type="button" data-pm="nao">' + T.recusar + '</button>' +
+      '<button type="button" data-pm="sim">' + T.aceitar + '</button>' +
+      '<button type="button" data-pm="mais">' + T.gerenciar + '</button></div>';
+    a.addEventListener('click', function (ev) {
+      var q = ev.target.getAttribute && ev.target.getAttribute('data-pm'); if (!q) return;
+      if (q === 'mais') {
+        d.getElementById('pm-pub').checked = ler() === 'sim';
+        d.getElementById('pm-mais').hidden = false; ev.target.textContent = T.salvar;
+        ev.target.setAttribute('data-pm', 'salvar');
+      } else escolher(q === 'salvar' ? d.getElementById('pm-pub').checked : q === 'sim');
+    });
+    d.body.appendChild(a);
+  }
+  function pronto(f) { if (d.body) f(); else d.addEventListener('DOMContentLoaded', f); }
+
+  // Para o seu site: pixelMeta.abrir() reabre o aviso; pixelMeta.evento('Lead') só envia se a pessoa aceitou.
+  w.pixelMeta = {
+    abrir: function () { pronto(abrir); },
+    evento: function (nome, dados) { if (ler() !== 'sim' || !ligado) return false; w.fbq('track', nome, dados || {}); return true; }
+  };
+  var e = ler();
+  if (e === 'sim') ligar(); else if (e !== 'nao') pronto(abrir);
+})(window, document);
+</script>
+<!-- Pixel da Meta com aviso de cookies · fim -->
+</head>
+<body>
+<h1>Política de privacidad (ejemplo)</h1>
+<p><a href="index.html">Inicio</a> · <a href="produto.html">Producto</a> · <a href="contato.html">Contacto</a> · <a href="obrigado.html">Gracias</a></p>
+<p>Si aceptas las cookies de publicidad, este sitio de práctica usaría el píxel de Meta para medir anuncios. El número aquí es falso, así que no se registra nada en ninguna cuenta.</p>
+<p>En tu sitio, usa el texto de <code>modelos/privacidade.es.md</code>.</p>
+<p><button type="button" onclick="pixelMeta.abrir()">Preferencias de cookies</button></p>
+</body>
+</html>

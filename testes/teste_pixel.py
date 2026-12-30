@@ -153,12 +153,19 @@ class Conferir(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             roda("gerar", "--id", ID, "--formato", "js", "--saida", d)
             (Path(d) / "i.html").write_text('<script src="/loja/pixel-meta.js"></script>')
-            s = roda("conferir", d)[1]
+            c, s = roda("conferir", d)
+            self.assertEqual(c, 1)
+            self.assertIn("0 de 1 páginas têm o pixel. A confirmar: 1.", s)
             self.assertIn("o arquivo está em outro lugar da pasta", s)
             self.assertNotIn("Nenhum problema", s)
 
     def test_sem_pixel_manda_olhar_antes_de_colar(self):
         self.assertIn("Antes de colar", roda("conferir", RAIZ / "exemplo/site")[1])
+
+    def test_sites_de_treino_nos_tres_idiomas_dao_o_mesmo_resultado(self):
+        base = roda("conferir", RAIZ / "exemplo/site")
+        for l in ("en", "es"):
+            self.assertEqual(roda("conferir", RAIZ / f"exemplo/site-{l}"), base)
 
     def test_pasta_vazia_ou_inexistente(self):
         with tempfile.TemporaryDirectory() as d:
