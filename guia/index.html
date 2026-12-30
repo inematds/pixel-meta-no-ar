@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="guia-formato" content="2.1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel da Meta no Ar — crie, instale e entenda por que funciona</title>
+<meta name="description" content="Alguém clicou no seu anúncio. E depois? Crie o pixel da Meta, ponha no seu site com aviso de cookies e entenda por que ele funciona. Guia e kit grátis.">
+<meta property="og:title" content="Pixel da Meta no Ar: saiba o que a pessoa fez depois do clique">
+<meta property="og:description" content="Como criar, instalar e entender o pixel da Meta. Grátis no inema.club.">
+<meta property="og:image" content="https://inematds.github.io/pixel-meta-no-ar/guia/assets/banner.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/pixel-meta-no-ar/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/pixel-meta-no-ar/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/pixel-meta-no-ar/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  /* mapa "O que gasta IA" (#custos, D40): no celular cada etapa vira um bloco, para a variável aparecer sem arrastar */
+  #custos .tres-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0}
+  #custos code{overflow-wrap:anywhere}#custos table{width:100%;border-collapse:collapse}
+  @media(max-width:820px){#custos .tres-c{grid-template-columns:1fr}}
+  @media(max-width:540px){#custos table{min-width:0;display:block}#custos tbody,#custos thead{display:block}#custos tr:first-child{display:none}
+    #custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos td{display:block;padding:1px 0;border:0}#custos td:first-child{font-family:Sora;font-weight:800}}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+
+/* ===== formato 2.1: soma ao CSS do modelo v2.0. A quantidade de partes é a do projeto ===== */
+:root{--okbg:#10231f}
+body.light{--okbg:#e3f5f0}
+.pular{position:absolute;left:-999px}.pular:focus{left:12px;top:12px;z-index:20;background:var(--fill);color:var(--tinta);padding:10px 16px;border-radius:10px}
+.h2b{margin-top:44px}
+[hidden]:not([hidden=until-found]){display:none!important}
+h4,h5{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.2;letter-spacing:-.01em}
+
+/* mapa: 4 portas */
+.mapa{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:30px}
+.mp{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;color:var(--txt);text-decoration:none;padding-bottom:18px;transition:border-color .2s}
+.mp:hover{border-color:var(--amb)}
+.mp img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;margin-bottom:6px}
+.mp>span,.mp>b{margin:0 16px}
+.mp-n{font:600 .9rem Sora,sans-serif;color:var(--amb-t)}
+.mp b{font:800 1.1rem/1.25 Sora,sans-serif;letter-spacing:-.01em}
+.mp-d{color:var(--mut);font-size:.95rem;line-height:1.5}
+
+/* trilha presa no topo enquanto se lê os níveis */
+.trilha{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(88px,1fr);overflow-x:auto;scrollbar-width:none;gap:8px;position:sticky;top:0;z-index:6;background:var(--bg);padding:14px 0 10px;margin:30px 0 34px}
+.trilha a{border-top:4px solid var(--line);padding:9px 0;min-height:44px;color:var(--mut);text-decoration:none;font:600 .95rem/1.3 Sora,sans-serif}
+.trilha a.visto{border-color:var(--dash)}
+.trilha a[aria-current]{border-color:var(--fill);color:var(--txt);font-weight:800}
+.trilha a:hover{color:var(--txt)}
+
+.parte{scroll-margin-top:84px}
+.parte+.parte{margin-top:72px}
+.js .parte+.parte{margin-top:0}
+.p-tit{font-size:clamp(1.7rem,4vw,2.6rem);font-weight:800;text-wrap:balance;max-width:18em}
+.p-tit:focus{outline:none}
+.resposta{font-size:clamp(1.15rem,1.9vw,1.35rem);line-height:1.5;max-width:36em;margin:16px 0 34px}
+.resposta b{color:var(--amb-t)}
+body.light .resposta b{background:linear-gradient(transparent 62%,#FACC15 62%)}
+.parte h4{font-size:clamp(1.15rem,2.1vw,1.4rem);font-weight:800}
+
+/* o desenho em que a pessoa mexe */
+.lab{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,28px)}
+.lab h4{margin-bottom:18px}
+.op-t{font:600 .95rem Sora,sans-serif;margin-bottom:8px}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.ops button,.chave{font:600 1rem/1.3 Inter,sans-serif;color:var(--txt);background:var(--card);border:1px solid var(--dash);border-radius:10px;padding:10px 15px;min-height:46px;cursor:pointer;text-align:left}
+.ops button:hover,.chave:hover{border-color:var(--amb)}
+.ops button[aria-pressed=true]{border-color:var(--amb);box-shadow:inset 0 0 0 1px var(--amb)}
+body.light .ops button[aria-pressed=true]{background:var(--dica)}
+.chave{display:inline-flex;align-items:center;gap:12px;margin-top:14px}
+.chave i{flex:none;width:46px;height:26px;border-radius:99px;background:var(--dash);position:relative;transition:background .2s}
+.chave i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.chave[aria-pressed=true] i{background:var(--ok)}
+.chave[aria-pressed=true] i::after{transform:translateX(20px)}
+[data-conta][aria-pressed=true] i{background:var(--bad)}
+.chaves{display:flex;flex-wrap:wrap;gap:8px}.chaves .chave{margin:0}
+.cx,.lugar{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0;transition:border-color .25s,background .25s}
+.cx h5,.lugar h5{font-size:1rem;margin-bottom:10px}
+.cx small{display:block;color:var(--mut);font-size:.95rem;line-height:1.5;margin-top:8px}
+.moral{margin-top:18px;font-weight:600;font-size:1.08rem;min-height:3.2em;max-width:40em}
+.mini{color:var(--mut);font-size:.93rem;margin-top:16px}
+
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.lugar ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lugar li{border:1px solid var(--line);border-radius:10px;padding:10px 13px;transition:opacity .25s}
+.lugar.com li{border-color:var(--ok);background:var(--okbg)}
+.fechada .emp{border-color:var(--bad);background:var(--badbg)}
+.fechada .emp li{text-decoration:line-through;color:var(--mut);border-style:dashed}
+.fechada .emp h5::after{content:" · " attr(data-fechada);color:var(--bad)}
+
+.cena{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);margin-top:20px}
+.arq{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;border:1px solid var(--line);border-radius:10px;padding:10px 13px;font:500 .95rem/1.4 "JetBrains Mono",monospace;color:var(--mut)}
+.arq+.arq{margin-top:8px}
+.arq span{font:600 .93rem/1.4 Inter,sans-serif}
+.arq.lido{border-color:var(--ok);background:var(--okbg);color:var(--txt)}.arq.lido span{color:var(--ok)}
+.arq.sumiu{border-style:dashed}
+.fio{display:grid;place-items:center}
+.fio i{display:block;width:100%;height:4px;background:var(--ok)}
+.corta .fio i{background:repeating-linear-gradient(90deg,var(--bad) 0 8px,transparent 8px 16px)}
+.fala{border:1px solid var(--ok);background:var(--okbg);border-radius:12px;padding:13px 15px}
+.corta .fala{border-color:var(--bad);background:var(--badbg)}
+
+.rota{display:grid;grid-template-columns:minmax(0,.7fr) 64px minmax(0,1.15fr) minmax(0,1.15fr);margin-top:20px}
+.rota .roda{border-color:var(--ok);background:var(--okbg)}
+.rota .criou{margin-left:14px;border-style:dashed}
+.rota .criou.igual{border-style:solid;border-color:var(--ok);background:var(--okbg)}
+.gr{font:800 1.2rem/1.25 Sora,sans-serif}
+.fichinha{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:22px 0 0}
+.fichinha dt{font:600 .95rem Sora,sans-serif;color:var(--mut)}
+.fichinha dd{margin:4px 0 0;font-weight:500}
+
+.fila{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.fila li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:4px;align-content:start;min-height:92px}
+.fila b{font:800 1rem Sora,sans-serif}
+.fila .sim{border-color:var(--ok);background:var(--okbg)}
+.fila .nao{border-color:var(--bad);background:var(--badbg)}
+.fila .pula{border-style:dashed;color:var(--mut)}
+
+/* faça */
+.faca-t{margin:48px 0 16px}
+.faz{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.faz li{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faz li>div{padding:16px 18px;min-width:0}
+.faz li>div+div{border-left:1px solid var(--line)}
+.faz h5{font-size:.95rem;font-weight:600;color:var(--mut);margin-bottom:6px;letter-spacing:0}
+.faz li>div:first-child h5{color:var(--amb-t)}
+main code{font-size:.88em;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.1em .4em;overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+.quiz{margin-top:48px}
+.quiz>p{margin:10px 0 14px;max-width:42em}
+.quiz .dito{margin:12px 0 0;min-height:1.6em;font-weight:600}
+.quiz [data-r=certo]{border-color:var(--ok);background:var(--okbg)}
+.quiz [data-r=errado]{border-color:var(--bad);background:var(--badbg)}
+
+.fundo{margin-top:40px}
+.fundo h4{margin-bottom:12px}
+.fundo details,.dobras details{border-top:1px solid var(--line)}
+.fundo details:last-child{border-bottom:1px solid var(--line)}
+.dobras{margin-top:34px}
+.fundo summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 2px;min-height:48px;font:600 1.02rem/1.35 Sora,sans-serif}
+.fundo summary::-webkit-details-marker{display:none}
+.fundo summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+.fundo details[open] summary::after{content:"\2212"}
+.fundo details>p{padding:0 2px 18px;max-width:44em}
+.fundo .tabela-wrap,.lado .tabela-wrap{margin:4px 0 16px}
+.fundo .tabela{min-width:0}
+.dobras details>p,.dobras details>.duas{margin:0 0 20px;padding:0 2px;color:var(--txt);max-width:none}
+.dobras details[id]{scroll-margin-top:20px}
+.guarde{margin-top:26px;border:2px solid var(--fill);border-radius:14px;padding:18px 22px;font:600 clamp(1.1rem,2vw,1.3rem)/1.4 Sora,sans-serif}
+.guarde span{display:block;font-size:.95rem;color:var(--amb-t);margin-bottom:4px}
+.passa{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.lado{margin-top:76px}.lado h3{font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800;margin-bottom:16px}
+.questao{margin-top:0;padding-top:24px;border-top:1px solid var(--line)}
+.questao .q-tit{font-size:1.25rem;margin-bottom:14px}
+
+@media(max-width:900px){
+  .mapa{grid-template-columns:1fr 1fr}
+  .faz li{grid-template-columns:1fr}
+  .faz li>div+div{border-left:0;border-top:1px solid var(--line)}
+  .faz li>div{padding:13px 18px}
+}
+@media(max-width:680px){
+  .mapa{grid-template-columns:1fr;gap:12px}
+  .mp{display:grid;grid-template-columns:112px minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:4px 14px;padding:0}
+  .mp img{grid-row:1/4;height:100%;aspect-ratio:auto;margin:0}
+  .mp>span,.mp>b{margin:0 14px 0 0}.mp-n{padding-top:14px}.mp-d{padding-bottom:14px}
+  .cena,.rota{grid-template-columns:1fr}
+  .fio{height:30px}.fio i{width:4px;height:100%}
+  .corta .fio i{background:repeating-linear-gradient(0deg,var(--bad) 0 8px,transparent 8px 16px)}
+  .rota .criou{margin:10px 0 0}
+  .dois{grid-template-columns:1fr}
+  .fichinha{grid-template-columns:1fr;gap:12px}
+  .fila{grid-template-columns:1fr;gap:8px}.fila li{grid-template-columns:84px minmax(0,1fr);min-height:0}
+  .trilha a{font-size:.875rem}
+  .ops button{flex:1 1 auto}
+  .passa .btn{flex:1 1 100%}
+}
+@media(max-width:400px){.trilha{gap:5px}.trilha a{font-size:.8125rem;letter-spacing:-.02em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.parte[hidden]{display:block!important}.trilha,.passa{display:none}}
+.antes{margin:0 0 16px;max-width:46em;color:var(--mut)}.antes b{color:var(--txt)}
+@media(max-width:640px){.tabela.empilha{min-width:0;display:block}.empilha thead{display:none}.empilha tbody,.empilha tr,.empilha th,.empilha td{display:block}
+.empilha tr{padding:14px 16px;border-top:1px solid var(--line)}.empilha tr:first-child{border-top:0}.tabela.empilha th{border:0;padding:0 0 6px;font:800 1.1rem Sora,sans-serif}.tabela.empilha td{border:0;padding:3px 0}
+.empilha td::before{content:attr(data-c) ": ";color:var(--mut)}.lado .tabela-wrap::before{display:none}.lado .tabela-wrap{background:none}}
+.bloco.questao,.bloco.questao:first-of-type{padding:24px;border:1px solid var(--line)}
+#comecar>.antes{margin:18px 0 0;max-width:40em}
+@media(max-width:480px){.bloco.questao,.bloco.questao:first-of-type{padding:18px}}
+
+/* ===== v2.1 (25/12/2026): cor de sempre: preto e amarelo; quem traz cor são as imagens ===== */
+body{--cor:var(--amb-t);--corf:var(--fill)}
+.mp-n{color:var(--cor)}.mp:hover{border-color:var(--corf)}
+.trilha a.cor1,.trilha a.cor2,.trilha a.cor3,.trilha a.cor4{border-top-width:5px}
+.trilha a[aria-current]{border-color:var(--corf);color:var(--cor)}
+.p-topo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,48px);align-items:center;margin-bottom:34px}
+.p-topo figure{margin:0}.p-topo img{display:block;width:100%;height:auto;border-radius:16px}
+.p-topo .resposta{margin-bottom:0}
+.parte .resposta b{color:var(--cor)}body.light .parte .resposta b{background:none}
+.lab .ops button[aria-pressed=true]{border-color:var(--corf);box-shadow:inset 0 0 0 1px var(--corf)}
+.faca-cab{margin:64px 0 18px;padding-top:44px;border-top:1px solid var(--line)}
+.faca-cab .kicker{color:var(--cor);border-color:var(--corf)}
+.faca-cab .faca-t{margin:0;font-size:clamp(1.5rem,3.2vw,2.1rem);text-wrap:balance}
+.faz li>div:first-child h5{color:var(--cor)}
+.parte .guarde{border-color:var(--corf)}.parte .guarde span{color:var(--cor)}
+.lado tr[class^=cor] th{color:var(--cor)}
+#passos .passos{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}
+#passos .passo{display:flex;flex-direction:column}#passos .passo .porque{margin-bottom:16px}
+#passos .passo .ir{margin-top:auto;align-self:flex-start;font:600 1rem Sora,sans-serif;color:var(--cor);text-underline-offset:4px;min-height:44px;display:flex;align-items:center}
+.onde{margin-top:24px}
+@media(max-width:900px){.p-topo{grid-template-columns:1fr}#passos .passos{grid-template-columns:1fr}}
+@media(max-width:680px){.faca-cab{margin-top:44px;padding-top:32px}}
+
+.q-foto{display:block;width:calc(100% + 48px);max-width:none;height:auto;aspect-ratio:16/8;object-fit:cover;margin:-24px -24px 22px;border-radius:13px 13px 0 0}
+.kit-foto{margin:0 0 34px}.kit-foto img{display:block;width:100%;height:auto;aspect-ratio:16/7;object-fit:cover;border-radius:16px}
+@media(max-width:480px){.q-foto{width:calc(100% + 36px);margin:-18px -18px 18px}}
+
+.faca-cab{scroll-margin-top:64px}
+@media(max-width:900px){.topo .menu{display:flex;order:9;flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding:2px 0 10px;scrollbar-width:none}
+.topo .menu a{white-space:nowrap;border:1px solid var(--line);border-radius:99px;padding:9px 14px;color:var(--txt)}}
+@media(max-width:540px){#custos td[data-c]::before{content:attr(data-c) ": ";color:var(--mut)}#custos td{color:var(--txt)}}
+
+.sub+.parte .p-topo{margin-top:34px}
+/* desenho pronto: .ops[data-grupo] com botões data-ver, e um [data-caso] para cada combinação */
+.lab [data-grupo]+[data-grupo]{margin-top:10px}.lab [data-caso]{margin-top:18px}.lab [data-caso] p{margin:8px 0 0;max-width:42em}
+#custos .cu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}#custos .cu-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}#custos .cu-c h3{margin:0 0 8px;font-size:1.05rem}#custos .cu-c p{margin:0;color:var(--mut)}#custos .cu-t{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}#custos table{width:100%;min-width:0;border-collapse:collapse;margin:0}#custos th,#custos td{text-align:left;vertical-align:top;padding:12px 14px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#custos tr:last-child td{border-bottom:0}#custos td:nth-child(n+3){color:var(--mut)}#custos .cu-n{margin-top:16px;color:var(--mut)}@media(max-width:640px){#custos tr:first-child{display:none}#custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos tr:last-child{border-bottom:0}#custos td{display:block;padding:2px 0;border:0}#custos td:first-child{font-weight:700}#custos td:nth-child(n+3)::before{content:attr(data-l) ': ';font-weight:600}}#custos code{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+@media(min-width:1000px){.mapa{grid-template-columns:repeat(5,minmax(0,1fr))}.passos .passo:last-child{grid-column:1/-1}}
+#importantes h2{margin-bottom:28px}
+.questao .largo img{aspect-ratio:21/9;object-fit:cover;height:auto}
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">📍 Pixel da Meta no Ar</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Seções"><a href="#quem">Por onde começar</a><a href="#passos">Como fazer</a><a href="#jeitos">5 perguntas</a><a href="#custos">Quanto custa</a><a href="#comecar">Pegue o kit</a></nav>
+  <span class="lang" aria-label="Idioma"><a class="on" aria-current="true" href="./">PT</a><a href="en/">EN</a><a href="es/">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">Pixel da Meta</span> <span class="esp">no ar: crie, instale e entenda</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">Clicaram no seu anúncio.</span> <span class="l">E depois, o que fizeram?</span> <span class="l">O pixel conta para você.</span></span>
+</h1>
+<p class="lead">Você paga o anúncio no Instagram e vê os cliques. O que a pessoa fez depois, dentro do seu site, fica no escuro. Aqui você cria o pixel da Meta, coloca no site com aviso de cookies, testa com a sua própria visita e entende por que ele funciona.</p>
+</div>
+<figure class="f2"><img alt="Banner do guia Pixel da Meta no Ar" height="788" src="assets/banner.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copiar o pedido e começar</a>
+<a class="btn ghost" href="#parte-1">Entender o pixel primeiro</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Grátis e sem programar: a sua IA põe o código, com o seu sim.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Você precisa de um site. No perfil do Instagram o pixel não entra.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>No nosso teste, nada foi pedido à Meta antes do “Aceitar”.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Celular com um anúncio ligado por um fio dourado a um notebook com um site aberto" height="733" src="assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main id="conteudo">
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">Para que serve este kit</p>
+<p class="frase"><strong>Você quer saber o que acontece no seu site depois que alguém clica no seu anúncio.</strong> Este kit gratuito traz três coisas:</p>
+<ul class="tres-j">
+<li>o caminho para criar o pixel na Meta, passo a passo;</li>
+<li>o código pronto para o seu site, que só liga depois que a pessoa aceita;</li>
+<li>um conferente, que diz quais páginas estão sem o pixel, com ele repetido ou com o número errado.</li>
+</ul>
+<p class="mut">Serve para quem tem um site e anuncia, ou vai anunciar, no Instagram e no Facebook.</p>
+<h2 style="margin-top:44px">O que é o pixel da Meta</h2>
+<p class="sub">É um pedaço de código que fica no seu site e avisa a Meta quando alguém abre uma página ou faz algo importante, como comprar. Com esses avisos, a Meta mostra que anúncio trouxe resultado e consegue anunciar de novo para quem já visitou.</p>
+<p class="analogia"><b>Como no dia a dia:</b> é a campainha da porta da loja. O panfleto na rua é o anúncio; a campainha diz que alguém entrou.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Por onde começar</p>
+<h2>Escolha a frase que é a sua cara</h2>
+<p class="sub">São 5 perguntas. Dá para ir direto à sua; se é a primeira vez, siga na ordem.</p>
+<div class="mapa">
+<a class="mp" href="#parte-1"><img alt="Celular com pegadas de luz que vão até a porta de uma loja em miniatura" height="507" loading="lazy" src="assets/quem-1.jpg" width="760"><span class="mp-n">1 · O que é</span><b>“Pago anúncio e não sei o que acontece depois do clique.”</b><span class="mp-d">Entenda o que o pixel conta para você.</span></a>
+<a class="mp" href="#parte-2"><img alt="Chave nova em pé ao lado de uma caixa branca aberta" height="507" loading="lazy" src="assets/quem-2.jpg" width="760"><span class="mp-n">2 · Criar</span><b>“Nunca criei um pixel. Onde fica isso?”</b><span class="mp-d">Crie o seu e copie o número dele.</span></a>
+<a class="mp" href="#parte-3"><img alt="Pecinha dourada encaixando no alto de uma página aberta no notebook" height="507" loading="lazy" src="assets/quem-3.jpg" width="760"><span class="mp-n">3 · Instalar</span><b>“Tenho o número. E agora, onde ele vai?”</b><span class="mp-d">Ponha o código em todas as páginas do site.</span></a>
+<a class="mp" href="#parte-4"><img alt="Lupa sobre a tela de um notebook, com uma peça verde acesa" height="507" loading="lazy" src="assets/quem-4.jpg" width="760"><span class="mp-n">4 · Testar</span><b>“Instalei, mas não sei se funciona.”</b><span class="mp-d">Faça o teste e entenda cada aviso.</span></a>
+<a class="mp" href="#parte-5"><img alt="Porta de casa entreaberta com uma campainha grande" height="507" loading="lazy" src="assets/quem-5.jpg" width="760"><span class="mp-n">5 · Pedir licença</span><b>“Posso registrar quem entra no meu site?”</b><span class="mp-d">Peça o sim da pessoa antes de ligar o pixel.</span></a>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Os seis assuntos do guia em cartões: criar, instalar, testar, pedir licença, conferir e medir" height="788" loading="lazy" src="assets/banner-grade.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">Como fazer</p>
+<h2>Do pixel criado à primeira visita, em 5 passos</h2>
+<p class="sub">Os passos 1 e 4 são seus, porque pedem a sua conta da Meta. Nos outros, a IA e o programa ajudam.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>Crie o pixel na Meta</h3></header>
+<div class="quem"><span class="tag">Você</span><p>Entra no Gerenciador de Eventos, cria um conjunto de dados do tipo Web e copia o número dele.</p></div>
+<p class="porque"><span>Por quê</span> É esse número que diz à Meta de quem são as visitas.</p>
+<a class="ir" href="#parte-2">Fazer agora, na parte 2</a></article>
+<article class="passo">
+<header><span class="n">2</span><h3>Monte o código com o seu número</h3></header>
+<div class="quem"><span class="tag ia">A IA</span><p>Roda o kit com o seu número.</p></div>
+<div class="quem"><span class="tag prog">O programa</span><p>Entrega o código já com o aviso de cookies e um texto de privacidade para ajustar.</p></div>
+<p class="porque"><span>Por quê</span> Assim o pixel nasce pedindo licença, sem remendo depois.</p>
+<a class="ir" href="#parte-3">Fazer agora, na parte 3</a></article>
+<article class="passo">
+<header><span class="n">3</span><h3>Ponha em todas as páginas</h3></header>
+<div class="quem"><span class="tag ia">A IA</span><p>Mostra o que vai mudar no site e, com o seu sim, coloca o código.</p></div>
+<div class="quem"><span class="tag prog">O programa</span><p>Conta quantas páginas têm o pixel e quais ficaram sem.</p></div>
+<p class="porque"><span>Por quê</span> Página sem o código não avisa nada.</p>
+<a class="ir" href="#parte-3">Fazer agora, na parte 3</a></article>
+<article class="passo">
+<header><span class="n">4</span><h3>Teste com a sua própria visita</h3></header>
+<div class="quem"><span class="tag">Você</span><p>Abre o site com a tela Testar eventos aberta e vê o PageView chegar uma vez.</p></div>
+<p class="porque"><span>Por quê</span> Código no lugar certo ainda não prova que a Meta recebeu.</p>
+<a class="ir" href="#parte-4">Fazer agora, na parte 4</a></article>
+<article class="passo">
+<header><span class="n">5</span><h3>Avise a ação que importa</h3></header>
+<div class="quem"><span class="tag">Você</span><p>Escolhe uma: compra, cadastro ou contato.</p></div>
+<div class="quem"><span class="tag ia">A IA</span><p>Coloca esse aviso na página certa.</p></div>
+<p class="porque"><span>Por quê</span> Visita mostra interesse. A ação mostra resultado, e é nela que o anúncio pode mirar.</p>
+<a class="ir" href="#parte-3">Fazer agora, na parte 3</a></article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">As 5 perguntas</p>
+<h2>O que você precisa saber para pôr o pixel no ar</h2>
+<p class="sub">Pense na campainha da loja: o que ela é, onde comprar, onde prender, como testar e como avisar quem entra.</p>
+<nav class="trilha" aria-label="As 5 perguntas"><a href="#parte-1">1. O que é</a><a href="#parte-2">2. Criar</a><a href="#parte-3">3. Instalar</a><a href="#parte-4">4. Testar</a><a href="#parte-5">5. Pedir licença</a></nav>
+<article class="parte" id="parte-1" aria-labelledby="p1h">
+<div class="p-topo"><div>
+<h3 class="p-tit" id="p1h">O que é o pixel, e por que ele funciona?</h3>
+<p class="resposta">É um pedaço de código que fica <b>no seu site</b>, não no seu perfil. Quando alguém abre uma página, ele avisa a Meta, a empresa dona do Facebook e do Instagram. <b>Funciona porque a Meta reconhece o navegador</b> e, quando consegue, liga a visita à conta da pessoa e ao anúncio.</p>
+</div><figure><img alt="Celular e notebook ligados por um fio de luz que termina num quadradinho dourado" height="505" loading="lazy" src="assets/parte-1.jpg" width="900"></figure></div>
+<div class="lab">
+<h4>Mude o site e a visita, e veja o que a Meta fica sabendo</h4>
+<div class="ops" data-grupo role="group" aria-label="Como está o site"><button type="button" data-ver="sem">Site sem pixel</button><button type="button" data-ver="nao">Com pixel, a pessoa recusou</button><button type="button" data-ver="sim">Com pixel, a pessoa aceitou</button></div>
+<div class="ops" data-grupo role="group" aria-label="O que a pessoa fez"><button type="button" data-ver="olhou">Ela só olhou</button><button type="button" data-ver="comprou">Ela comprou</button></div>
+<div aria-live="polite">
+<div class="cx" data-caso="sem+olhou"><h5>A Meta sabe só do clique</h5><p>O clique aconteceu dentro do aplicativo dela. O que veio depois ficou no seu site.</p></div>
+<div class="cx" data-caso="sem+comprou"><h5>A Meta sabe só do clique</h5><p>A venda existiu, mas o anúncio não leva o crédito. Para a Meta, foi só mais um clique.</p></div>
+<div class="cx" data-caso="nao+olhou"><h5>A Meta sabe só do clique</h5><p>Com o código deste kit, recusar quer dizer que o pixel nem é carregado.</p></div>
+<div class="cx" data-caso="nao+comprou"><h5>A Meta sabe só do clique</h5><p>A venda conta no seu caixa, não no relatório de anúncios. Por isso os dois números nunca batem certinho.</p></div>
+<div class="cx" data-caso="sim+olhou"><h5>A Meta sabe da visita</h5><p>Ela recebe o aviso PageView: “página vista”. Você já pode criar um público com quem visitou.</p></div>
+<div class="cx" data-caso="sim+comprou"><h5>A Meta sabe da compra, se você avisar</h5><p>Além da visita, o site precisa mandar o aviso de compra (Purchase), com o valor. Aí o relatório mostra que anúncio vendeu.</p></div>
+</div>
+</div>
+<div class="faca-cab"><p class="kicker">Como fazer</p>
+<h4 class="faca-t">Descubra se o seu site já tem um pixel</h4></div>
+<ol class="faz">
+<li><div><h5>Você pede à IA</h5><p>“Use o kit para conferir se a página inicial do meu site tem o pixel da Meta.” Junto, cole o endereço.</p></div><div><h5>Aparece</h5><p><code>[OK]</code>, <code>[Atenção]</code> ou <code>[Falta]</code> em cada linha, com a explicação.</p></div><div><h5>Se der errado</h5><p>Leu <code>Não consegui abrir a página</code>? Confira o endereço, com https:// no começo.</p></div></li>
+</ol>
+<div class="quiz"><h4>Confira se ficou claro</h4>
+<p>Bia tem uma loja só no perfil do Instagram, sem site. Onde ela põe o pixel?</p>
+<div class="ops"><button type="button" data-q="A bio não aceita código. O pixel vive em páginas de um site.">Na bio do perfil</button><button type="button" data-q="ok|Certo. Sem site, não há onde pôr. Ela pode anunciar para quem já interage com o perfil, sem pixel.">Em lugar nenhum</button><button type="button" data-q="A página do Facebook é da Meta: ela já sabe quem entrou ali.">Na página do Facebook</button></div>
+<p class="dito" aria-live="polite"></p></div>
+<div class="fundo"><h4>Mais fundo</h4>
+<details><summary>O que exatamente vai para a Meta?</summary><p>Segundo a <a href="https://developers.facebook.com/documentation/meta-pixel/implementation/gdpr" target="_blank" rel="noopener">documentação da Meta</a>: o endereço IP, dados do navegador, a página visitada e a anterior, o número do pixel e o identificador guardado no cookie (um arquivinho que o navegador guarda). Também podem ir os botões clicados e o nome dos campos de formulário. O que a pessoa digitou não vai, a menos que você configure.</p></details>
+<details><summary>Para que serve, além de contar visitas?</summary><p>Três coisas: ver que anúncio trouxe resultado; mostrar anúncio a quem já visitou o site; e deixar a Meta procurar pessoas parecidas com quem comprou. O público de visitantes guarda cada pessoa por <a href="https://developers.facebook.com/documentation/ads-commerce/marketing-api/audiences/guides/website-custom-audiences" target="_blank" rel="noopener">1 a 180 dias</a>, você escolhe.</p></details>
+<details><summary>Por que os números não batem com o meu caixa?</summary><p>Quem recusa os cookies ou usa bloqueador de anúncios não é contado. O pixel mostra a tendência; o caixa mostra a venda.</p></details>
+<details><summary>Que ações dá para avisar?</summary><p>Além da visita, há nomes prontos: compra (Purchase), cadastro (CompleteRegistration), contato (Contact), interesse (Lead) e <a href="https://developers.facebook.com/documentation/meta-pixel/reference" target="_blank" rel="noopener">outros da lista oficial</a>. Comece pela visita e por uma ação só.</p></details>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> é a campainha da loja. O cliente entra, ela toca, e você sabe que alguém passou pela porta. Sem campainha, a pessoa entra e sai sem ninguém notar.</p>
+<p class="guarde"><span>Guarde isto</span> O pixel fica no site. No perfil do Instagram ele não existe.</p>
+</article>
+
+<article class="parte" id="parte-2" aria-labelledby="p2h">
+<div class="p-topo"><div>
+<h3 class="p-tit" id="p2h">Onde eu crio o meu pixel?</h3>
+<p class="resposta">No <b>Gerenciador de Eventos</b>, a área da Meta que recebe os avisos do seu site. Lá o pixel aparece com outro nome: <b>conjunto de dados</b>. Você cria um do tipo Web e sai com um número, o ID.</p>
+</div><figure><img alt="Organizador branco com uma gaveta aberta e um quadradinho dourado dentro" height="505" loading="lazy" src="assets/parte-2.jpg" width="900"></figure></div>
+<div class="lab">
+<h4>A tela oferece opções a mais. Toque e veja o que cada uma faz</h4>
+<div class="ops" data-grupo role="group" aria-label="Opção da tela"><button type="button" data-ver="corr">Correspondência avançada</button><button type="button" data-ver="auto">Eventos automáticos</button><button type="button" data-ver="api">API de Conversões</button></div>
+<div aria-live="polite">
+<div class="cx" data-caso="corr"><h5>Envia dados do cliente, como o e-mail</h5><p>Eles vão embaralhados, para a Meta acertar melhor quem é a pessoa. Comece desligado: se ligar, a sua página de privacidade precisa contar isso.</p></div>
+<div class="cx" data-caso="auto"><h5>A Meta registra cliques sozinha</h5><p>Parece prático, mas enche o relatório de avisos que você não pediu. Comece desligado e avise só o que importa.</p></div>
+<div class="cx" data-caso="api"><h5>O servidor do site também avisa a Meta</h5><p>Ajuda quando o navegador bloqueia o pixel, mas pede instalação à parte e uma chave secreta. Deixe para depois que o básico funcionar.</p></div>
+</div>
+</div>
+<div class="faca-cab"><p class="kicker">Como fazer</p>
+<h4 class="faca-t">Saia daqui com o número do seu pixel</h4></div>
+<ol class="faz">
+<li><div><h5>Você abre</h5><p>O <a href="https://business.facebook.com/events_manager" target="_blank" rel="noopener">Gerenciador de Eventos</a>, com a conta que cuida dos seus anúncios.</p></div><div><h5>Aparece</h5><p>A lista dos seus conjuntos de dados, talvez vazia.</p></div><div><h5>Se der errado</h5><p>Já existe um com o nome do seu site? Use esse. Não crie outro.</p></div></li>
+<li><div><h5>Você cria</h5><p>Escolha conectar dados, marque <b>Web</b> e dê um nome fácil, como “Site da Padaria”.</p></div><div><h5>Aparece</h5><p>O conjunto de dados novo e um número comprido: o ID.</p></div><div><h5>Se der errado</h5><p>A tela mudou? Os nomes são os que vimos em 30/12/2026. Procure por “conjunto de dados”.</p></div></li>
+<li><div><h5>Você liga</h5><p>Nas configurações do negócio, conecte o conjunto de dados à sua conta de anúncios.</p></div><div><h5>Aparece</h5><p>A conta de anúncios na lista de ativos conectados.</p></div><div><h5>Se der errado</h5><p>Ela não aparece? Pode estar fora do portfólio, a pasta da Meta que junta página, contas e pixel. Traga a conta para o mesmo portfólio.</p></div></li>
+</ol>
+<div class="quiz"><h4>Confira se ficou claro</h4>
+<p>Rui criou o pixel, mas a conta de anúncios dele não aparece para conectar. O que ele olha primeiro?</p>
+<div class="ops"><button type="button" data-q="ok|Certo. O pixel e a conta de anúncios precisam estar no mesmo portfólio.">Se a conta está no portfólio</button><button type="button" data-q="O código ainda nem entrou na história. O problema é dentro da Meta.">Se o código está no site</button><button type="button" data-q="Anúncio aprovado não muda o que aparece para conectar.">Se o anúncio foi aprovado</button></div>
+<p class="dito" aria-live="polite"></p></div>
+<div class="fundo"><h4>Mais fundo</h4>
+<details><summary>Pixel e conjunto de dados são a mesma coisa?</summary><p>Para quem começa, sim. O conjunto de dados é a caixa que recebe avisos do site, do aplicativo e da loja. O pixel é o jeito de o site mandar os avisos dele para essa caixa.</p></details>
+<details><summary>Preciso de um pixel para cada site?</summary><p>Um por negócio costuma bastar, e assim a Meta aprende com tudo junto. Separe quando forem negócios diferentes ou quando você for vender um deles.</p></details>
+<details><summary>Quem deve ser o dono do pixel?</summary><p>Você, não a agência. Crie no seu portfólio e dê acesso a quem for ajudar. Se a agência sair, o histórico continua com você.</p></details>
+<details><summary>Isso aconteceu de verdade?</summary><p>Sim. Na instalação que deu origem a este guia, a primeira conta de anúncios escolhida estava fora do portfólio, e a Meta não deixou conectar.</p></details>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> é como pedir uma linha de telefone. Você recebe um número seu, e só depois põe o aparelho em casa.</p>
+<p class="guarde"><span>Guarde isto</span> Crie o pixel no seu portfólio, junto com a conta de anúncios.</p>
+</article>
+
+<article class="parte" id="parte-3" aria-labelledby="p3h">
+<div class="p-topo"><div>
+<h3 class="p-tit" id="p3h">Como o pixel entra no meu site?</h3>
+<p class="resposta">O código vai <b>no topo de todas as páginas</b>, uma vez só em cada uma. Se o site usa um cabeçalho comum, você põe ali e ele aparece em todas. O kit monta o código com o seu número e o aviso de cookies.</p>
+</div><figure><img alt="Fileiras de páginas brancas com um quadradinho dourado no topo, menos uma, na frente" height="505" loading="lazy" src="assets/parte-3.jpg" width="900"></figure></div>
+<div class="lab">
+<h4>Como é o seu site? Veja onde o código vai</h4>
+<div class="ops" data-grupo role="group" aria-label="Tipo de site"><button type="button" data-ver="pronto">Loja ou site pronto</button><button type="button" data-ver="html">Páginas próprias</button><button type="button" data-ver="prog">Site montado por programa</button></div>
+<div aria-live="polite">
+<div class="cx" data-caso="pronto"><h5>Procure o campo do pixel nas configurações</h5><p>Muitas plataformas pedem só o número. Use o campo <b>ou</b> o código do kit, nunca os dois, senão a visita conta em dobro. No campo, o aviso de cookies é o da plataforma.</p></div>
+<div class="cx" data-caso="html"><h5>No topo de cada arquivo</h5><p>O código entra antes do fim do cabeçalho da página. Depois o kit conta quantas páginas ficaram sem.</p></div>
+<div class="cx" data-caso="prog"><h5>No molde que todas as páginas usam</h5><p>Você põe uma vez no molde principal, e o programa repete em todas. Páginas soltas, fora do molde, ficam de fora: confira.</p></div>
+</div>
+</div>
+<div class="faca-cab"><p class="kicker">Como fazer</p>
+<h4 class="faca-t">Ponha o pixel em todas as páginas</h4></div>
+<ol class="faz">
+<li><div><h5>Você pede à IA</h5><p>“Gere o código do kit com este ID e ponha em todas as páginas do meu site. Mostre o que vai mudar antes.”</p></div><div><h5>Aparece</h5><p><code>Pronto, com o ID terminado em…</code> e a lista do que será mudado.</p></div><div><h5>Se der errado</h5><p>Leu <code>O ID do pixel tem só números</code>? Copie de novo do Gerenciador de Eventos.</p></div></li>
+<li><div><h5>Você pede à IA</h5><p>“Confira a pasta do site com o kit.”</p></div><div><h5>Aparece</h5><p><code>12 de 12 páginas têm o pixel.</code> O total é o do seu site.</p></div><div><h5>Se der errado</h5><p>Apareceu <code>Sem o pixel:</code>? Peça para incluir nas páginas da lista.</p></div></li>
+<li><div><h5>Você publica</h5><p>Do jeito que sempre publica o site.</p></div><div><h5>Aparece</h5><p>O aviso de cookies na primeira visita.</p></div><div><h5>Se der errado</h5><p>Não apareceu? Abra uma janela anônima: você pode já ter escolhido antes.</p></div></li>
+</ol>
+<div class="quiz"><h4>Confira se ficou claro</h4>
+<p>Lia pôs o número no campo da loja e também colou o código no topo. O que acontece?</p>
+<div class="ops"><button type="button" data-q="Repetir não melhora nada. Só suja o relatório.">O pixel fica mais forte</button><button type="button" data-q="Não é motivo de bloqueio. É erro de contagem.">A Meta bloqueia a conta</button><button type="button" data-q="ok|Certo. São dois avisos para a mesma visita. Fique com um dos dois.">A visita conta em dobro</button></div>
+<p class="dito" aria-live="polite"></p></div>
+<div class="fundo"><h4>Mais fundo</h4>
+<details><summary>Como foi numa instalação real?</summary><p>Em 30/12/2026, num portal montado por programa, 441 de 443 páginas receberam o pixel com uma mudança só no molde. As duas que faltaram eram páginas internas de erro. As páginas soltas, fora do molde, também ficaram sem e entraram na lista para depois.</p></details>
+<details><summary>Uso o Gerenciador de Tags do Google. E aí?</summary><p>Funciona. Você põe o código do pixel lá dentro, e não na página. O kit avisa quando vê o Gerenciador de Tags, mas não enxerga o que está dentro dele.</p></details>
+<details><summary>Como aviso uma compra ou um cadastro?</summary><p>Peça à IA: “Na página de obrigado, avise a compra com o valor.” O código do kit só manda esse aviso se a pessoa aceitou os cookies.</p></details>
+<details><summary>E a imagem de reserva que vem no código da Meta?</summary><p>O código original traz uma imagem invisível para navegadores sem JavaScript. Ela avisa a Meta sem perguntar nada, por isso o kit não a usa: manda só o aviso de visita (<code>PageView</code>), depois do sim.</p></details>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> é o carimbo no alto de cada folha do talão. Uma folha sem carimbo não conta; uma com dois carimbos conta errado.</p>
+<p class="guarde"><span>Guarde isto</span> Uma vez em cada página, em todas as páginas.</p>
+</article>
+
+<article class="parte" id="parte-4" aria-labelledby="p4h">
+<div class="p-topo"><div>
+<h3 class="p-tit" id="p4h">Como sei que está funcionando?</h3>
+<p class="resposta">Você abre o seu site com a tela <b>Testar eventos</b> aberta e olha se a visita chega. O aviso certo se chama <b>PageView</b>, “página vista”, e aparece uma vez a cada página aberta.</p>
+</div><figure><img alt="Botão de campainha ligado por um fio a uma lâmpada verde acesa" height="505" loading="lazy" src="assets/parte-4.jpg" width="900"></figure></div>
+<div class="lab">
+<h4>O que apareceu no seu teste? Toque e entenda</h4>
+<div class="ops" data-grupo role="group" aria-label="Resultado do teste"><button type="button" data-ver="nada">Nada</button><button type="button" data-ver="um">Um PageView</button><button type="button" data-ver="dois">Dois PageView</button><button type="button" data-ver="clique">Cliques que não pedi</button></div>
+<div aria-live="polite">
+<div class="cx" data-caso="nada"><h5>O aviso não saiu ou foi bloqueado</h5><p>Você aceitou os cookies? Tem bloqueador de anúncios ligado? Desligue, abra de novo e confira se a publicação já terminou.</p></div>
+<div class="cx" data-caso="um"><h5>Está certo</h5><p>Uma página aberta, um aviso. Abra outra página do site e veja chegar mais um.</p></div>
+<div class="cx" data-caso="dois"><h5>O pixel está repetido</h5><p>O código foi colado duas vezes, ou está na página e também no campo da plataforma. Tire um.</p></div>
+<div class="cx" data-caso="clique"><h5>São os eventos automáticos</h5><p>No nosso teste eles apareceram mesmo com a opção desligada no painel. A Meta documenta uma linha de código que desliga isso, e o kit já traz. Ainda não medimos essa linha com um pixel real.</p></div>
+</div>
+</div>
+<div class="faca-cab"><p class="kicker">Como fazer</p>
+<h4 class="faca-t">Veja a sua própria visita chegar</h4></div>
+<ol class="faz">
+<li><div><h5>Você abre</h5><p>No Gerenciador de Eventos, o seu conjunto de dados e a aba <b>Testar eventos</b>. Ponha o endereço do site ali.</p></div><div><h5>Aparece</h5><p>O seu site, numa aba nova.</p></div><div><h5>Se der errado</h5><p>Não acha a aba? Escolha primeiro o conjunto de dados na lista.</p></div></li>
+<li><div><h5>Você aceita</h5><p>Os cookies de publicidade no aviso do seu site.</p></div><div><h5>Aparece</h5><p><code>PageView</code> na tela de teste, em instantes.</p></div><div><h5>Se der errado</h5><p>Nada chegou? Espere alguns minutos e recarregue. Depois, desligue o bloqueador de anúncios.</p></div></li>
+<li><div><h5>Você pede à IA</h5><p>“Confira a página no ar com o kit.”</p></div><div><h5>Aparece</h5><p><code>[OK] Avisa a visita (PageView) uma vez.</code></p></div><div><h5>Se der errado</h5><p>Apareceu <code>[Atenção]</code> ou <code>[Falta]</code>? A frase ao lado diz o que arrumar.</p></div></li>
+</ol>
+<div class="quiz"><h4>Confira se ficou claro</h4>
+<p>Téo publicou e, um minuto depois, o site ainda mostra a versão antiga. O que ele faz?</p>
+<div class="ops"><button type="button" data-q="O pixel não é o problema: a página nova ainda não chegou.">Cria outro pixel</button><button type="button" data-q="ok|Certo. A publicação leva um tempo. Na instalação que medimos, foi pouco mais de um minuto.">Espera e recarrega</button><button type="button" data-q="Aí ele teria dois, e a visita contaria em dobro.">Cola o código de novo</button></div>
+<p class="dito" aria-live="polite"></p></div>
+<div class="fundo"><h4>Mais fundo</h4>
+<details><summary>O kit substitui o teste da Meta?</summary><p>Não. O kit lê o que está escrito na página: se o código existe, se está repetido, se espera o sim. Só a Meta mostra se o aviso chegou. Use os dois.</p></details>
+<details><summary>Como olho sem o kit?</summary><p>Veja o código-fonte da página no navegador e procure por “fbevents”. A Meta também tem uma <a href="https://developers.facebook.com/documentation/meta-pixel/support/meta-ads-data-advisor" target="_blank" rel="noopener">extensão para o Chrome</a> que mostra os avisos de cada página.</p></details>
+<details><summary>O teste é igual à vida real?</summary><p>Quase. A própria Meta avisa que a tela de teste pode mostrar coisas diferentes do dia a dia. Olhe de novo no dia seguinte, com visitas de verdade.</p></details>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> você instala a campainha, vai até a calçada e aperta. Se tocou lá dentro uma vez, está pronta.</p>
+<p class="guarde"><span>Guarde isto</span> Só está pronto quando a sua visita aparece na Meta, uma vez.</p>
+</article>
+
+<article class="parte" id="parte-5" aria-labelledby="p5h">
+<div class="p-topo"><div>
+<h3 class="p-tit" id="p5h">Posso registrar quem entra no meu site?</h3>
+<p class="resposta">Peça antes. O pixel usa cookie de publicidade, e a ANPD, o órgão que cuida da lei de dados no Brasil, diz que <b>o consentimento costuma ser o caminho mais adequado</b> para esse cookie. No kit, o pixel só liga depois do “Aceitar”.</p>
+</div><figure><img alt="Dois botões grandes acesos, um vermelho e um azul, do mesmo tamanho" height="505" loading="lazy" src="assets/parte-5.jpg" width="900"></figure></div>
+<div class="lab">
+<h4>Faça o papel do visitante e veja o que o código do kit faz</h4>
+<div class="ops" data-grupo role="group" aria-label="Escolha do visitante"><button type="button" data-ver="nada">Ainda não escolhi</button><button type="button" data-ver="sim">Aceitar</button><button type="button" data-ver="nao">Recusar</button><button type="button" data-ver="volta">Aceitei e mudei de ideia</button></div>
+<div aria-live="polite">
+<div class="cx" data-caso="nada"><h5>O pixel fica parado</h5><p>O aviso aparece, e nada é pedido à Meta. O site funciona normalmente.</p></div>
+<div class="cx" data-caso="sim"><h5>O pixel liga e avisa a visita</h5><p>A escolha fica guardada no navegador, e o aviso não volta a cada página.</p></div>
+<div class="cx" data-caso="nao"><h5>O pixel não é carregado</h5><p>Nem o programa da Meta é baixado. O aviso some e não insiste.</p></div>
+<div class="cx" data-caso="volta"><h5>O pixel para</h5><p>Os avisos param, e os cookies do pixel são apagados do navegador. O que já foi enviado continua com a Meta.</p></div>
+</div>
+</div>
+<div class="faca-cab"><p class="kicker">Como fazer</p>
+<h4 class="faca-t">Deixe o aviso e a página de privacidade prontos</h4></div>
+<ol class="faz">
+<li><div><h5>Você pede à IA</h5><p>“Ponha no rodapé um link para a pessoa mudar a escolha de cookies.”</p></div><div><h5>Aparece</h5><p>O link “Preferências de cookies” em todas as páginas.</p></div><div><h5>Se der errado</h5><p>Clicou e nada abriu? Essa página está sem o código do kit.</p></div></li>
+<li><div><h5>Você pede à IA</h5><p>“Ajuste o texto de privacidade do kit para o meu site.”</p></div><div><h5>Aparece</h5><p>Um texto que diz o que é enviado, para quem e como recusar.</p></div><div><h5>Se der errado</h5><p>Ficou algo entre colchetes? Falta um dado seu, como o e-mail de contato.</p></div></li>
+<li><div><h5>Você testa</h5><p>Numa janela anônima, recuse. Olhe a tela Testar eventos.</p></div><div><h5>Aparece</h5><p>Nenhum aviso novo.</p></div><div><h5>Se der errado</h5><p>Chegou aviso? Há outro pixel no site. Peça à IA para conferir a pasta.</p></div></li>
+</ol>
+<div class="quiz"><h4>Confira se ficou claro</h4>
+<p>Um site mostra só o botão “Estou de acordo”. O que falta, segundo a ANPD?</p>
+<div class="ops"><button type="button" data-q="O problema não é a aparência.">Um texto mais bonito</button><button type="button" data-q="Isso só recolheria mais dados.">Pedir o e-mail da pessoa</button><button type="button" data-q="ok|Certo. Sem poder recusar, o consentimento não é livre.">Um jeito de recusar</button></div>
+<p class="dito" aria-live="polite"></p></div>
+<div class="fundo"><h4>Mais fundo</h4>
+<details><summary>Onde a ANPD diz isso?</summary><p>No <a href="https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-cookies-e-protecao-de-dados-pessoais.pdf" target="_blank" rel="noopener">guia de cookies</a> (outubro de 2022): páginas 24 e 25, sobre publicidade; página 33, sobre o que evitar no aviso, como botão único, recusa escondida e cookie ligado de fábrica. É orientação, e cada caso pode ter um detalhe. Na dúvida, fale com um advogado.</p></details>
+<details><summary>Meu site recebe gente da Europa. Muda algo?</summary><p>A lei de lá, o GDPR, é exigente com consentimento. A Meta <a href="https://developers.facebook.com/documentation/meta-pixel/implementation/gdpr" target="_blank" rel="noopener">descreve</a> como segurar o pixel até o sim. O kit vai um passo além: nem carrega o pixel antes.</p></details>
+<details><summary>Já tenho um aviso de cookies. Uso o do kit?</summary><p>Um só. Se o seu já bloqueia os cookies de publicidade até o sim, fique com ele e ligue o pixel por ali. Dois avisos confundem.</p></details>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> quem toca a sua campainha sabe que você vai ouvir. Quem é filmado na porta precisa da plaquinha avisando.</p>
+<p class="guarde"><span>Guarde isto</span> Primeiro o sim da pessoa, depois o pixel.</p>
+</article>
+
+<div class="lado"><h3>As 5 perguntas lado a lado</h3>
+<div class="tabela-wrap"><table class="tabela empilha"><thead><tr><th>Parte</th><th>Onde acontece</th><th>Quem faz</th><th>Está pronto quando</th></tr></thead><tbody>
+<tr><th>1 · O que é</th><td data-c="Onde acontece">Entender</td><td data-c="Quem faz">Você</td><td data-c="Está pronto quando">Você sabe dizer o que a Meta recebe</td></tr>
+<tr><th>2 · Criar</th><td data-c="Onde acontece">Gerenciador de Eventos</td><td data-c="Quem faz">Você</td><td data-c="Está pronto quando">Tem o número do pixel e a conta de anúncios ligada</td></tr>
+<tr><th>3 · Instalar</th><td data-c="Onde acontece">No seu site</td><td data-c="Quem faz">A IA e o programa</td><td data-c="Está pronto quando">Todas as páginas têm o código, uma vez</td></tr>
+<tr><th>4 · Testar</th><td data-c="Onde acontece">Site e Gerenciador</td><td data-c="Quem faz">Você</td><td data-c="Está pronto quando">A sua visita aparece uma vez</td></tr>
+<tr><th>5 · Pedir licença</th><td data-c="Onde acontece">Aviso e privacidade</td><td data-c="Quem faz">A IA, e você revisa</td><td data-c="Está pronto quando">Quem recusa não gera aviso</td></tr>
+</tbody></table></div></div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Questões importantes</p>
+<h2>Duas dúvidas que travam muita gente</h2>
+<div class="questao">
+<h3 class="q-tit"><span>1</span>O ID do pixel é segredo?</h3>
+<p class="sub">Não. Ele fica escrito no seu site, e qualquer pessoa consegue ver. Sozinho, não dá acesso à sua conta.</p>
+<figure class="largo"><img alt="Caixa de correio iluminada na frente e um cofre fechado atrás" height="505" loading="lazy" src="assets/q-publico.jpg" width="900"/></figure>
+<div class="duas">
+<div class="bloco">
+<h3>Pode aparecer</h3>
+<ul class="lista sim">
+<li><div><strong>O número do pixel</strong><span>é como o número da sua casa: todos veem.</span></div></li>
+<li><div><strong>O código no site</strong><span>ele precisa ser público para funcionar.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Nunca mostre</h3>
+<ul class="lista">
+<li><div><strong>A senha da sua conta</strong><span>nem para a IA, nem em captura de tela.</span></div></li>
+<li><div><strong>A chave da API de Conversões</strong><span>ela permite enviar avisos em seu nome.</span></div></li>
+<li><div><strong>Dados de visitantes</strong><span>cuidado com capturas da tela de teste.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> o endereço da caixa de correio todo mundo vê. A chave do cofre, não.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>2</span>Meu site troca de página sem recarregar. O pixel conta?</h3>
+<p class="sub">Em geral, sim. Pela <a href="https://developers.facebook.com/documentation/meta-pixel/implementation/tag_spa" target="_blank" rel="noopener">documentação da Meta</a>, o pixel percebe a troca de endereço e avisa a nova página. Não acrescente outro aviso sem testar.</p>
+<figure class="largo"><img alt="Duas notas em branco iguais saindo da mesma impressora" height="505" loading="lazy" src="assets/q-dobro.jpg" width="900"/></figure>
+<div class="duas">
+<div class="bloco">
+<h3>Como saber se é o seu caso</h3>
+<p>Clique num link do menu. Se a página muda sem a tela piscar, o site troca sem recarregar. É comum em sites feitos com programas modernos.</p>
+</div>
+<div class="bloco">
+<h3>O que fazer</h3>
+<p>Com a tela Testar eventos aberta, passe por três páginas. Têm de chegar três avisos de visita. Vieram seis? Há um aviso repetido.</p>
+<p class="medido">Este ponto nós ainda não medimos com um pixel real. Faça o teste no seu site.</p>
+</div>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> se o caixa tira duas notas da mesma compra, a venda parece o dobro. O dinheiro, não.</p>
+</div>
+</div></section>
+
+<section id="custos"><div class="wrap">
+<p class="kicker">Quanto custa</p>
+<h2>O que é grátis e o que você paga</h2>
+<p class="sub">O guia, o kit e a criação do pixel são grátis. Você paga os anúncios, se anunciar, e o seu site, se ele tiver mensalidade. A ajuda da IA usa a assinatura do Claude ou do ChatGPT que você já tem: confira o preço no site oficial. O kit não usa serviço cobrado por uso.</p>
+<div class="cu-g">
+<div class="cu-c"><h3>🧠 IA</h3><p>Opcional. O Claude Code ou o Codex lê o seu site e põe o código no lugar. Gasta o limite do seu plano.</p></div>
+<div class="cu-c"><h3>⚙️ Programa, sem IA</h3><p>Montar o código e conferir as páginas roda no seu computador e não gasta nada.</p></div>
+<div class="cu-c"><h3>📣 Meta</h3><p>Ter o pixel não gera cobrança. O que custa é o anúncio, no valor que você definir lá.</p></div>
+</div>
+<div class="cu-t"><table>
+<tr><th>Etapa</th><th>Quem faz</th><th>O que gasta</th><th>Onde se troca o modelo</th></tr>
+<tr><td data-l="Etapa">Criar o pixel e ligar à conta de anúncios</td><td data-l="Quem faz">🙋 você, no site da Meta</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Montar o código com aviso de cookies</td><td data-l="Quem faz">⚙️ programa do kit</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Pôr o código no site (opcional)</td><td data-l="Quem faz">🧠 Claude Code ou Codex</td><td data-l="O que gasta">limite do seu plano</td><td data-l="Onde se troca o modelo">o modelo da sessão aberta</td></tr>
+<tr><td data-l="Etapa">Conferir as páginas</td><td data-l="Quem faz">⚙️ programa do kit</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+<tr><td data-l="Etapa">Ajustar o texto de privacidade (opcional)</td><td data-l="Quem faz">🧠 Claude Code ou Codex</td><td data-l="O que gasta">limite do seu plano</td><td data-l="Onde se troca o modelo">o modelo da sessão aberta</td></tr>
+<tr><td data-l="Etapa">Testar com a sua visita</td><td data-l="Quem faz">🙋 você, no site da Meta</td><td data-l="O que gasta">nada</td><td data-l="Onde se troca o modelo">não usa modelo</td></tr>
+</table></div>
+<p class="cu-n">O kit não tem modelo fixo no código: quem escolhe é você, no programa de IA que usar.</p>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Antes de instalar</p>
+<h2>O que você precisa ter, e o que o kit não promete</h2>
+<div class="duas">
+<div class="bloco">
+<h3>Você precisa de</h3>
+<ul class="lista sim">
+<li><div><strong>Um site em que você possa mexer.</strong><span>Pode ser loja pronta, página própria ou site feito com IA.</span></div></li>
+<li><div><strong>Uma conta de anúncios na Meta.</strong><span>E acesso ao Gerenciador de Eventos com ela.</span></div></li>
+<li><div><strong>Um computador com Python 3.9 ou mais novo.</strong><span>Python é a linguagem do programa do kit. A sua IA confere e instala, com o seu sim. Testado em Linux em 30/12/2026.</span></div></li>
+<li><div><strong>O Claude Code ou o Codex, para o jeito mais fácil.</strong><span>São IAs que mexem em arquivos no seu computador, pedindo licença.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>O kit não promete</h3>
+<ul class="lista">
+<li><div><strong>Anúncio que vende mais.</strong><span>Ele mostra o que acontece; a oferta continua com você.</span></div></li>
+<li><div><strong>Contar todo mundo.</strong><span>Quem recusa ou bloqueia não aparece.</span></div></li>
+<li><div><strong>Resolver a parte legal sozinho.</strong><span>O aviso segue a orientação da ANPD, mas o seu caso pode pedir um advogado.</span></div></li>
+<li><div><strong>Criar o pixel por você.</strong><span>Isso pede a sua conta, e a senha é só sua.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="kit"><div class="wrap">
+<p class="kicker">O que vem no kit</p>
+<h2>Tudo o que você recebe, em uma lista</h2>
+<p class="sub">Este kit serve para você pôr o pixel da Meta no site do jeito certo e saber que ele está funcionando. Para isso, você recebe tudo o que está na lista abaixo, grátis, numa pasta só.</p>
+<div class="duas">
+<div class="bloco"><h3>Um programa que faz 2 coisas</h3><ul class="lista sim">
+<li><div><strong>Montador do código</strong><span>junta o seu número, o aviso de cookies em português, inglês ou espanhol e o pixel que espera o sim.</span></div></li>
+<li><div><strong>Conferente do site</strong><span>olha uma página no ar ou a pasta inteira e diz o que está certo, o que falta e o que está repetido.</span></div></li>
+</ul></div>
+<div class="bloco"><h3>E o que vem junto</h3><ul class="lista sim">
+<li><div><strong>Texto de privacidade</strong><span>um modelo para ajustar, que explica o pixel aos seus visitantes.</span></div></li>
+<li><div><strong>Peça para site em Next.js</strong><span>para quem tem o site montado com esse programa.</span></div></li>
+<li><div><strong>Ficha de conferência</strong><span>a lista do que marcar, da criação ao teste.</span></div></li>
+<li><div><strong>Site de treino</strong><span>uma padaria de mentira com três erros para você achar.</span></div></li>
+<li><div><strong>Playbook</strong><span>como construir o kit desde a pasta vazia.</span></div></li>
+<li><div><strong>19 testes</strong><span>conferem se o programa funciona no seu computador.</span></div></li>
+</ul></div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">Pegue o kit</p>
+<h2>Para começar, cole este pedido na sua IA</h2>
+<ol class="tres">
+<li><p>Crie o pixel e copie o número. O caminho está na <a href="#parte-2">parte 2</a>.</p></li>
+<li><p>Abra o Claude Code ou o Codex na pasta do seu site e cole o pedido.</p></li>
+<li><p>Leia o que vai mudar e diga sim. Depois, <a href="#parte-4">teste com a sua visita</a>.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>O texto é para a IA. Você não precisa entender, só copiar.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar o pedido</span></button>
+</div>
+<pre id="pedidoTxt">Leia o repositório https://github.com/inematds/pixel-meta-no-ar (README e pixel.py). Me explique em linguagem simples o que o kit faz e o que não faz. Não mude nada antes do meu sim.
+Depois do meu sim:
+1. Baixe o kit numa pasta separada do meu site e rode os testes.
+2. Confira se o meu site já tem um pixel da Meta. Se tiver, me avise e não coloque outro.
+3. Me peça o ID do pixel (só números). Nunca me peça senha nem chave.
+4. Gere o código com aviso de cookies e me mostre onde ele vai entrar. Só mude o site com o meu sim.
+5. Coloque um link "Preferências de cookies" no rodapé e ajuste o texto de privacidade do kit para o meu site.
+6. Confira todas as páginas e me diga quantas têm o pixel e quais ficaram sem.
+7. Me guie no teste com a tela Testar eventos da Meta.
+Não publique o site sem eu pedir.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>Quer só entender?</h3><p class="mut">Leia a <a href="#parte-1">parte 1</a>. Não precisa instalar nada.</p></div>
+<div class="bloco"><h3>Onde baixar?</h3><p class="mut">Não há instalador: é uma pasta com um programa pequeno. O repositório é <a href="https://github.com/inematds/pixel-meta-no-ar" target="_blank" rel="noopener">github.com/inematds/pixel-meta-no-ar</a>.</p></div>
+<div class="bloco"><h3>É técnico?</h3><p class="mut">Os comandos e os arquivos estão no <a href="https://github.com/inematds/pixel-meta-no-ar/blob/main/README.md" target="_blank" rel="noopener">README</a>. Para montar do zero, veja o <a href="https://github.com/inematds/pixel-meta-no-ar/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a>.</p></div>
+</div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Vídeos</p>
+<h2>Veja o projeto em vídeo</h2>
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+<!-- VIDEOS:FIM -->
+</div></section>
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Medido</p>
+<h2>O que nós conferimos, e onde</h2>
+<div class="numeros">
+<div class="numero"><b>0</b><span>pedidos à Meta antes do “Aceitar”. Medido num navegador com o site de treino, em 30/12/2026. Recusar também deu zero.</span></div>
+<div class="numero"><b>19 de 19</b><span>testes do kit passando em 30/12/2026: código repetido, número errado, página sem pixel, aviso nos três idiomas e outros.</span></div>
+<div class="numero"><b>441 de 443</b><span>páginas com o pixel na instalação real que deu origem ao guia. A Meta recebeu e processou a visita de teste.</span></div>
+</div>
+<p class="sub" style="font-size:.93rem">Fontes: <a href="https://developers.facebook.com/documentation/meta-pixel/get-started" target="_blank" rel="noopener">documentação do pixel da Meta</a>, <a href="https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-cookies-e-protecao-de-dados-pessoais.pdf" target="_blank" rel="noopener">guia de cookies da ANPD (2022)</a> e o registro da nossa instalação. O kit não é oficial da Meta.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Perguntas</p>
+<h2>Perguntas antes de começar</h2>
+<div class="faq">
+<details><summary>Dá para pôr o pixel no Instagram ou na página do Facebook?</summary><p>Não. O pixel fica no site. Para anunciar a quem já interage com o seu perfil, crie no Gerenciador de Anúncios um público personalizado com a sua conta do Instagram ou a sua página. Não precisa de pixel.</p></details>
+<details><summary>Só impulsiono posts. Preciso de pixel?</summary><p>Se o post não leva ao seu site, não. Ele passa a valer a pena quando o anúncio manda a pessoa para uma página sua.</p></details>
+<details><summary>Preciso saber programar?</summary><p>Não. Você cria o pixel na Meta, e a IA coloca o código, mostrando antes o que muda.</p></details>
+<details><summary>O pixel deixa o site lento?</summary><p>Ele é carregado em separado, sem segurar a página. Com o kit, quem recusa nem baixa o programa da Meta.</p></details>
+<details><summary>Quanto tempo até ver resultado?</summary><p>A visita de teste aparece em instantes ou em alguns minutos. Para comparar anúncios, espere juntar visitas de verdade.</p></details>
+<details><summary>Como tiro o pixel depois?</summary><p>Peça à IA para remover o código do kit, que tem começo e fim marcados. Os avisos param. O que já foi enviado continua na Meta.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>Quantas pessoas clicaram no seu anúncio e foram embora sem você saber?</h2>
+<p>O guia e o kit Pixel da Meta no Ar são grátis no inema.club, direto na internet.</p>
+<div class="cta"><a class="btn" href="#comecar">Copiar o pedido e começar</a></div>
+<p class="tresv"><a href="https://github.com/inematds/pixel-meta-no-ar/blob/main/FICHA.md" target="_blank" rel="noopener">Ficha de conferência</a> · <a href="https://github.com/inematds/pixel-meta-no-ar/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Construir do zero (playbook)</a> · <a href="https://github.com/inematds/pixel-meta-no-ar" target="_blank" rel="noopener">O kit no GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Rodapé">
+    <span>Pixel da Meta no Ar · kit do INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/pixel-meta-no-ar" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Tema claro", "temaEscuro": "Tema escuro", "copiado": "Copiado", "avisoCopiado": "Pedido copiado.", "selecione": "Selecione o texto e copie", "pausar": "Pausar", "repetir": "Repetir", "proximo": "Próximo: ", "voltar": "Voltar: ", "pegar": "Pegar o kit", "ainda": "Ainda não. "};
+(function(){
+  var K='pixel-meta-no-ar-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+/* Formato 2.1: uma parte aberta por vez, desenho por casos e pergunta. Serve para qualquer número de partes. Textos em T. */
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+  var partes=$$('.parte'), tri=$('.trilha'), links=tri?$$('a',tri):[];
+  var nome=function(i){return links[i]?links[i].textContent.replace(/^\d+\.\s*/,''):''};
+  document.documentElement.classList.add('js');
+  var topo=tri||partes[0], anc=document.createElement('div');
+  if(topo){ anc.className='ancora'; topo.parentNode.insertBefore(anc,topo); }
+  function abre(n,rola){
+    if(partes.length<2) return;
+    partes.forEach(function(p,i){ if(i+1===n) p.removeAttribute('hidden'); else p.setAttribute('hidden','onbeforematch' in document.body?'until-found':''); });
+    links.forEach(function(a,i){ if(i+1===n){a.setAttribute('aria-current','step');a.classList.add('visto')} else a.removeAttribute('aria-current'); });
+    var at=links[n-1]; if(at) tri.scrollLeft=at.offsetLeft-tri.offsetLeft-(tri.clientWidth-at.offsetWidth)/2;   /* muitas partes no celular: a ativa fica à vista */
+    if(rola){ anc.scrollIntoView(); var h=$('.p-tit',partes[n-1]); if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})} }
+  }
+  partes.forEach(function(p,i){
+    var d=document.createElement('div'); d.className='passa';
+    function bt(h,t,c){var a=document.createElement('a');a.className=c;a.href=h;a.textContent=t;d.appendChild(a)}
+    if(i<partes.length-1) bt('#parte-'+(i+2),T.proximo+nome(i+1),'btn'); else if($('#comecar')) bt('#comecar',T.pegar,'btn');
+    if(i) bt('#parte-'+i,T.voltar+nome(i-1),'btn ghost');
+    p.appendChild(d); p.addEventListener('beforematch',function(){abre(i+1)});
+  });
+  function daUrl(rola){ var m=/^#parte-(\d+)$/.exec(location.hash); if(m&&partes[m[1]-1]) abre(+m[1],rola); }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#parte-"]'); if(!a||!$(a.getAttribute('href'))) return;
+    e.preventDefault(); var h=a.getAttribute('href'); if(location.hash!==h) history.pushState(null,'',h);
+    daUrl(true);
+    if(partes.length<2) $(h).scrollIntoView();
+    if(a.classList.contains('ir')){ var f=$(h+' .faca-cab'); if(f) f.scrollIntoView(); }
+  });
+  addEventListener('popstate',function(){daUrl(true)}); addEventListener('hashchange',function(){daUrl(true)});
+  abre(1); daUrl(true);
+
+  /* desenho: a escolha de cada grupo forma o caso ("a" ou "a+b") */
+  $$('.lab').forEach(function(L){
+    var gs=$$('[data-grupo]',L); if(!gs.length) return;
+    function pinta(){ var k=gs.map(function(g){var b=$('[aria-pressed=true]',g);return b?b.dataset.ver:''}).join('+');
+      $$('[data-caso]',L).forEach(function(c){ if(c.dataset.caso===k) c.removeAttribute('hidden'); else c.setAttribute('hidden','') }); }
+    gs.forEach(function(g){ var bs=$$('[data-ver]',g);
+      bs.forEach(function(b,i){ b.setAttribute('aria-pressed',i===0); b.addEventListener('click',function(){ bs.forEach(function(x){x.setAttribute('aria-pressed',x===b)}); pinta(); }); }); });
+    pinta();
+  });
+
+  $$('.quiz').forEach(function(q){ var bs=$$('[data-q]',q); bs.forEach(function(b){ b.addEventListener('click',function(){
+    bs.forEach(function(x){delete x.dataset.r}); var t=b.dataset.q, ok=t.indexOf('ok|')===0;
+    b.dataset.r=ok?'certo':'errado'; $('.dito',q).textContent=ok?t.slice(3):T.ainda+t; }) }) });
+})();
+</script>
+</body>
+</html>

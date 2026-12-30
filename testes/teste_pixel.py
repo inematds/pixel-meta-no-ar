@@ -1,0 +1,134 @@
+import contextlib, io, re, sys, tempfile, unittest
+from pathlib import Path
+from unittest import mock
+
+RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ))
+import pixel  # noqa: E402
+
+ID, OUTRO = "000000000000001", "000000000000002"
+SRC = "<script>f('https://connect.facebook.net/en_US/fbevents.js');"
+CERTO = SRC + f"fbq('consent','revoke');fbq('set','autoConfig',false,'{ID}');fbq('init','{ID}');fbq('track','PageView');</script>"
+
+
+def roda(*a):
+    s = io.StringIO()
+    with contextlib.redirect_stdout(s):
+        c = pixel.main([str(x) for x in a])
+    return c, s.getvalue()
+
+
+def niveis(t):
+    return [n for n, _ in pixel.analisa(t)[0]]
+
+
+def frases(t):
+    return " ".join(f for _, f in pixel.analisa(t)[0])
+
+
+class Gerar(unittest.TestCase):
+    def test_gera_nos_tres_idiomas_e_confere(self):
+        for lang, palavra in (("pt", "Recusar"), ("en", "Reject"), ("es", "Rechazar")):
+            with tempfile.TemporaryDirectory() as d:
+                c, s = roda("gerar", "--id", ID, "--idioma", lang, "--saida", d)
+                self.assertEqual(c, 0)
+                self.assertNotIn(ID, s)
+                h = (Path(d) / "pixel-meta.html").read_text()
+                self.assertIn(palavra, h)
+                self.assertNotIn(pixel.VAGO, h)
+                self.assertNotIn("__", h)
+                self.assertEqual(set(niveis(h)), {"OK"})
+
+    def test_formato_js_sem_tag(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(roda("gerar", "--id", ID, "--formato", "js", "--saida", d)[0], 0)
+            j = (Path(d) / "pixel-meta.js").read_text()
+            self.assertNotIn("<script", j)
+            self.assertIn(f"var ID = '{ID}'", j)
+
+    def test_id_errado_nao_gera(self):
+        for ruim in ("", "FB_PIXEL_ID", "12345", "1" * 15, ID + "'"):
+            with tempfile.TemporaryDirectory() as d:
+                self.assertEqual(roda("gerar", "--id", ruim, "--saida", d)[0], 2)
+                self.assertEqual(list(Path(d).iterdir()), [])
+
+    def test_nao_sobrescreve_sem_trocar(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "pixel-meta.html"
+            f.write_text("meu")
+            self.assertEqual(roda("gerar", "--id", ID, "--saida", d)[0], 1)
+            self.assertEqual(f.read_text(), "meu")
+            self.assertEqual(roda("gerar", "--id", ID, "--saida", d, "--trocar")[0], 0)
+            self.assertIn(ID, f.read_text())
+
+    def test_endereco_da_privacidade_nao_quebra_o_codigo(self):
+        t = pixel.monta(ID, "pt", "/p'\"></script><b>")
+        self.assertEqual(t.count("</script>"), 1)
+        self.assertNotIn("/p'", t)
+
+
+class Conferir(unittest.TestCase):
+    def test_certo(self):
+        self.assertEqual(set(niveis(CERTO)), {"OK"})
+
+    def test_certo_escrito_de_outro_jeito(self):
+        t = CERTO.replace("'", '"').replace("(\"init\",", '( "init" , ')
+        self.assertEqual(set(niveis(t)), {"OK"})
+
+    def test_sem_pixel_e_em_comentario(self):
+        self.assertEqual(niveis("<h1>oi</h1>"), ["Falta"])
+        self.assertEqual(niveis(f"<!-- {CERTO} -->"), ["Falta"])
+
+    def test_id_de_exemplo(self):
+        self.assertIn("texto de exemplo", frases(CERTO.replace(ID, "FB_PIXEL_ID")))
+
+    def test_duplicado(self):
+        self.assertIn("ligado 2 vezes", frases(CERTO + CERTO))
+        self.assertIn("PageView aparece 2 vezes", frases(CERTO + CERTO))
+
+    def test_kit_colado_duas_vezes(self):
+        k = pixel.monta(ID)
+        self.assertIn("colado 2 vezes", frases(k + k))
+        self.assertNotIn("PageView aparece", frases(k + k))
+
+    def test_sem_pageview(self):
+        self.assertIn(("Falta", "Falta avisar a visita (PageView)."), pixel.analisa(CERTO.replace("'track','PageView'", "'track','Lead'"))[0])
+
+    def test_sem_consentimento_e_sem_autoconfig(self):
+        t = SRC + f"fbq('init','{ID}');fbq('track','PageView');</script>"
+        self.assertIn("segure o pixel", frases(t))
+        self.assertIn("falta a linha autoConfig", frases(t))
+
+    def test_noscript_com_outro_id(self):
+        t = CERTO + f'<noscript><img src="https://www.facebook.com/tr?id={OUTRO}&ev=PageView"></noscript>'
+        self.assertIn("ID diferente", frases(t))
+        self.assertIn("sem perguntar", frases(t))
+
+    def test_dados_da_pessoa(self):
+        self.assertIn("correspondência avançada", frases(CERTO.replace(f"'init','{ID}'", f"'init','{ID}',{{em:'x'}}")))
+        self.assertNotIn("correspondência avançada", frases(CERTO.replace(f"'init','{ID}'", f"'init','{ID}',{{}}")))
+
+    def test_gerenciador_de_tags(self):
+        self.assertEqual(niveis('<script src="https://www.googletagmanager.com/gtm.js?id=GTM-X"></script>'), ["Atenção"])
+
+    def test_pasta_conta_as_paginas_e_esconde_o_id(self):
+        c, s = roda("conferir", RAIZ / "exemplo/site")
+        self.assertEqual(c, 1)
+        self.assertIn("3 de 4 páginas têm o pixel.", s)
+        self.assertIn("contato.html", s)
+        self.assertNotIn(ID, s)
+
+    def test_pasta_vazia_ou_inexistente(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(roda("conferir", d)[0], 2)
+        self.assertEqual(roda("conferir", "nao-existe")[0], 2)
+
+    def test_endereco(self):
+        with mock.patch.object(pixel, "baixa", return_value=CERTO):
+            self.assertEqual(roda("conferir", "https://exemplo.test")[0], 0)
+        with mock.patch.object(pixel, "baixa", side_effect=OSError("sem rede")):
+            self.assertEqual(roda("conferir", "https://exemplo.test")[0], 2)
+
+
+if __name__ == "__main__":
+    unittest.main()
