@@ -77,7 +77,7 @@ python3 -m unittest discover -s testes -p 'teste_*.py'
 ## Passo 7. No seu site
 
 1. Crie o pixel na Meta e copie o ID.
-2. Crie a página de privacidade e rode `python3 pixel.py gerar --id SEU_ID --idioma pt --privacidade /privacidade/`
+2. Crie a página de privacidade a partir de `modelos/privacidade.md`. Troque `SEU_ID` e `/privacidade/` pelos seus e rode `python3 pixel.py gerar --id SEU_ID --idioma pt --privacidade /privacidade/`
 3. Ponha o código no molde comum das páginas.
 4. `python3 pixel.py conferir pasta-do-site`
 5. Publique e teste com a [ficha](FICHA.md).

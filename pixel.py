@@ -107,7 +107,7 @@ def sem_arquivo(t):
 def analisa(pagina, abre=None):
     """Lista de (nível, frase) sobre UMA página, e se ela tem o pixel. Lê o texto da página; não executa nada.
 
-    abre(caminho) devolve o texto do pixel-meta.js do kit, ou None. Next.js e parecidos chamam o arquivo por dentro
+    abre(caminho) devolve (texto do pixel-meta.js, se estava no endereço pedido), ou None. Next.js e parecidos chamam o arquivo por dentro
     do programa ("src":"/pixel-meta.js"), sem <script src> visível. Só o nome solto no texto não conta."""
     kit = MARCA in pagina
     t = tira_comentario(pagina)
@@ -121,10 +121,13 @@ def analisa(pagina, abre=None):
     nos = re.findall(r"facebook\.com/tr/?\?(?:[^\"'>]*?(?:&amp;|&))?id=([^&\"'>\s]*)", t)
     arq = CHAMADA.search(tira_comentario(pagina))
     if arq and not kit:
-        codigo = abre(arq.group(1)) if abre else None
+        codigo, no_lugar = (abre(arq.group(1)) if abre else None) or (None, True)
         if codigo and MARCA in codigo:
             outros, tem = analisa(sem_arquivo(pagina)) if (base or ids) else ([], False)
             itens = [("OK", "A página chama o arquivo pixel-meta.js do kit.")] + analisa(codigo)[0]
+            if not no_lugar:
+                itens[0] = ("Atenção", f"A página pede {arq.group(1)}, mas o arquivo está em outro lugar da pasta. Se o site não fica "
+                                       "nesse subendereço, o pixel não carrega. Confira a página no ar em Testar eventos.")
             if tem:
                 itens.append(("Atenção", "Além do arquivo do kit, há outro pixel escrito na página: a visita pode contar em dobro."))
             return itens, True
@@ -199,9 +202,10 @@ def do_disco(raiz, pagina, caminho):
     try:
         alvo = alvo.resolve()
         alvo.relative_to(base.resolve())        # nunca lê fora da pasta do site
-        if not alvo.is_file() and raiz.is_dir():    # site publicado num subendereço: /loja/pixel-meta.js
+        no_lugar = alvo.is_file()
+        if not no_lugar and raiz.is_dir():    # pode ser site num subendereço (/loja/pixel-meta.js) ou endereço errado
             alvo = next(raiz.resolve().rglob("pixel-meta.js"))
-        return alvo.read_text(encoding="utf-8", errors="replace")
+        return alvo.read_text(encoding="utf-8", errors="replace"), no_lugar
     except (OSError, ValueError, StopIteration):
         return None
 
@@ -225,7 +229,7 @@ def conferir(a):
             return 2
         def abre(caminho):
             try:
-                return baixa(urllib.parse.urljoin(alvo, caminho))
+                return baixa(urllib.parse.urljoin(alvo, caminho)), True
             except (urllib.error.URLError, OSError, ValueError, LookupError):
                 return None
         itens, tem = analisa(pagina, abre)

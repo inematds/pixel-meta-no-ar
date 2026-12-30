@@ -147,13 +147,15 @@ class Conferir(unittest.TestCase):
 
     def test_nome_do_arquivo_solto_no_texto_nao_conta(self):
         for t in ("<p>O pixel-meta.js ainda não foi instalado.</p>", "<!-- <script src='/pixel-meta.js'></script> -->"):
-            self.assertEqual(pixel.analisa(t, lambda c: pixel.MARCA), ([("Falta", "Não achei o pixel nesta página.")], False))
+            self.assertEqual(pixel.analisa(t, lambda c: (pixel.MARCA, True)), ([("Falta", "Não achei o pixel nesta página.")], False))
 
     def test_site_num_subendereco(self):
         with tempfile.TemporaryDirectory() as d:
             roda("gerar", "--id", ID, "--formato", "js", "--saida", d)
             (Path(d) / "i.html").write_text('<script src="/loja/pixel-meta.js"></script>')
-            self.assertIn("1 de 1 páginas", roda("conferir", d)[1])
+            s = roda("conferir", d)[1]
+            self.assertIn("o arquivo está em outro lugar da pasta", s)
+            self.assertNotIn("Nenhum problema", s)
 
     def test_sem_pixel_manda_olhar_antes_de_colar(self):
         self.assertIn("Antes de colar", roda("conferir", RAIZ / "exemplo/site")[1])

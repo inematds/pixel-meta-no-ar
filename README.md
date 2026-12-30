@@ -68,6 +68,8 @@ O último comando mostra `4 de 5 páginas têm o pixel.` e os erros plantados no
 
 ### Gerar o código
 
+Troque `SEU_ID` pelo número copiado do Gerenciador de Eventos e `/privacidade/` pelo endereço da sua página de privacidade. Ainda não tem a página? Ajuste antes o texto de [modelos/privacidade.md](modelos/privacidade.md).
+
 ```bash
 python3 pixel.py gerar --id SEU_ID --idioma pt --privacidade /privacidade/
 ```
@@ -91,7 +93,7 @@ No rodapé do site, ponha um botão para a pessoa mudar de ideia:
 ### Next.js
 
 1. Crie a página de privacidade, se ainda não existir, com o texto do kit ajustado. Anote o endereço dela.
-2. `python3 pixel.py gerar --id SEU_ID --idioma pt --formato js --privacidade /privacidade/` e copie só o `pixel-meta.js` para a pasta `public/`.
+2. `python3 pixel.py gerar --id SEU_ID --idioma pt --formato js --privacidade /privacidade/` e copie só o `pixel-meta.js` para a pasta `public/`. Troque `/privacidade/` pelo endereço que você anotou.
 3. Copie `modelos/PixelMeta.tsx` para `components/` e ponha `<PixelMeta />` no layout principal, dentro do `<body>`.
 
 Conferido num site Next.js exportado, em 30/12/2026: aviso na primeira visita, nada pedido à Meta antes do sim e 5 de 5 páginas reconhecidas.
